@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-02T09:00:00+07:00",
+  "build": "ui-v1.0.0-shell",
+  "note": "Bản sao chuẩn tại /fixtures — đồng bộ với /public/feature-status.json. Mọi mã mặc định DEVELOPING.",
+  "default_status": "DEVELOPING",
+  "total_documented_codes": 151
+}
