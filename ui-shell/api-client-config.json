@@ -1,0 +1,43 @@
+{
+  "version": "ui-v1.0.2",
+  "architecture": "contract-first",
+  "openapi_spec": "Hồ sơ 00 §9 (v1.0)",
+  "source_root": "/src",
+  "feature_status_endpoint": "/feature-status.json",
+  "refresh_interval_ms": 60000,
+  "sse_event_name": "feature.status",
+  "clients": {
+    "default": {
+      "class": "MockClient",
+      "file": "/src/api/client.ts",
+      "active_when": "feature-status.json status === 'DEVELOPING' || status === 'LOCKED' || qldaBackendOpen === false",
+      "data_source": "/fixtures/mock-data.json & /src/data/fixtures.ts (is_mock: true)"
+    },
+    "backend": {
+      "class": "HttpClient",
+      "file": "/src/api/client.ts",
+      "base_url": "/api/v1",
+      "credentials": "include (httpOnly, Secure, SameSite cookie)",
+      "active_when": "qldaBackendOpen === true && status in ['READY_FOR_TEST', 'ACCEPTED', 'LIVE']",
+      "idempotency_required_endpoints": [
+        "POST /api/v1/alerts/{id}/ack",
+        "POST /api/v1/alerts/{id}/snooze",
+        "POST /api/v1/alerts/{id}/verify",
+        "POST /api/v1/cases/{id}/transition",
+        "POST /api/v1/approvals/{id}/decision"
+      ]
+    }
+  },
+  "sse_stream": {
+    "endpoint": "/api/v1/stream",
+    "heartbeat_interval_s": 15,
+    "disconnect_timeout_s": 30,
+    "events": [
+      "status.camera", "status.zone", "status.ai", "status.system",
+      "alert.created", "alert.updated", "alert.escalated",
+      "incident.created", "incident.cleared",
+      "approval.requested", "approval.decided",
+      "feature.status", "heartbeat"
+    ]
+  }
+}

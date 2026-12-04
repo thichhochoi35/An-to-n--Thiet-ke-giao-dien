@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="680" viewBox="0 0 1440 680">
+  <rect width="1440" height="680" fill="#f8fafc" />
+  <rect width="1440" height="96" fill="#0f172a" />
+  <text x="40" y="44" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700">DES-02 · Sơ đồ Kiến trúc Thông tin theo Vai trò R1–R7 (ui-v1.0.2)</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="sans-serif" font-size="14">Ánh xạ điều hướng Điện thoại &amp; Máy tính cho 37 màn hình (SCR-01 đến SCR-37) theo Đặc tả 9.2</text>
+  
+    <g transform="translate(40, 130)">
+      <rect width="1360" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="230" height="60" rx="8" fill="#1d4ed8" />
+      <text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">R1 · Quản trị kỹ thuật</text>
+      <text x="16" y="46" fill="#dbeafe" font-family="monospace" font-size="11">Khởi điểm: SCR-12</text>
+      <text x="250" y="25" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Điện thoại (Bottom Nav): SCR-02, SCR-03, SCR-06, SCR-09, SCR-37</text>
+      <text x="250" y="45" fill="#475569" font-family="monospace" font-size="11">Sidebar Máy tính: SCR-01, SCR-02, SCR-09, SCR-11, SCR-12, SCR-13, SCR-15, SCR-16, SCR-17, SCR-21, SCR-22, SCR-23, SCR-24, SCR-26, SCR-28, SCR-2...</text>
+    </g>
+
+    <g transform="translate(40, 204)">
+      <rect width="1360" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="230" height="60" rx="8" fill="#1d4ed8" />
+      <text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">R2 · Điều phối vận hành</text>
+      <text x="16" y="46" fill="#dbeafe" font-family="monospace" font-size="11">Khởi điểm: SCR-02</text>
+      <text x="250" y="25" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Điện thoại (Bottom Nav): SCR-02, SCR-03, SCR-06, SCR-09, SCR-37</text>
+      <text x="250" y="45" fill="#475569" font-family="monospace" font-size="11">Sidebar Máy tính: SCR-01, SCR-02, SCR-09, SCR-12, SCR-14, SCR-15, SCR-17, SCR-18, SCR-23, SCR-25, SCR-26, SCR-27, SCR-33, SCR-34, SCR-36</text>
+    </g>
+
+    <g transform="translate(40, 278)">
+      <rect width="1360" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="230" height="60" rx="8" fill="#1d4ed8" />
+      <text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">R3 · Gán nhãn &amp; Đánh giá AI</text>
+      <text x="16" y="46" fill="#dbeafe" font-family="monospace" font-size="11">Khởi điểm: SCR-19</text>
+      <text x="250" y="25" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Điện thoại (Bottom Nav): SCR-02, SCR-03, SCR-06, SCR-09, SCR-37</text>
+      <text x="250" y="45" fill="#475569" font-family="monospace" font-size="11">Sidebar Máy tính: SCR-01, SCR-09, SCR-17, SCR-18, SCR-19, SCR-20, SCR-21, SCR-22, SCR-36</text>
+    </g>
+
+    <g transform="translate(40, 352)">
+      <rect width="1360" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="230" height="60" rx="8" fill="#1d4ed8" />
+      <text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">R4 · Người trực hiện trường</text>
+      <text x="16" y="46" fill="#dbeafe" font-family="monospace" font-size="11">Khởi điểm: SCR-03</text>
+      <text x="250" y="25" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Điện thoại (Bottom Nav): SCR-02, SCR-03, SCR-06, SCR-09, SCR-37</text>
+      <text x="250" y="45" fill="#475569" font-family="monospace" font-size="11">Sidebar Máy tính: SCR-01, SCR-02, SCR-03, SCR-04, SCR-05, SCR-06, SCR-07, SCR-08, SCR-09, SCR-10, SCR-14, SCR-29, SCR-30, SCR-34, SCR-36, SCR-3...</text>
+    </g>
+
+    <g transform="translate(40, 426)">
+      <rect width="1360" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="230" height="60" rx="8" fill="#1d4ed8" />
+      <text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">R5 · Quản lý nhà trường</text>
+      <text x="16" y="46" fill="#dbeafe" font-family="monospace" font-size="11">Khởi điểm: SCR-02</text>
+      <text x="250" y="25" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Điện thoại (Bottom Nav): SCR-02, SCR-03, SCR-06, SCR-09, SCR-37</text>
+      <text x="250" y="45" fill="#475569" font-family="monospace" font-size="11">Sidebar Máy tính: SCR-01, SCR-02, SCR-03, SCR-04, SCR-05, SCR-07, SCR-08, SCR-09, SCR-10, SCR-11, SCR-14, SCR-17, SCR-18, SCR-20, SCR-21, SCR-2...</text>
+    </g>
+
+    <g transform="translate(40, 500)">
+      <rect width="1360" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="230" height="60" rx="8" fill="#1d4ed8" />
+      <text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">R6 · Lãnh đạo / Giám sát</text>
+      <text x="16" y="46" fill="#dbeafe" font-family="monospace" font-size="11">Khởi điểm: SCR-31</text>
+      <text x="250" y="25" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Điện thoại (Bottom Nav): SCR-02, SCR-03, SCR-06, SCR-09, SCR-37</text>
+      <text x="250" y="45" fill="#475569" font-family="monospace" font-size="11">Sidebar Máy tính: SCR-01, SCR-02, SCR-31, SCR-36</text>
+    </g>
+
+    <g transform="translate(40, 574)">
+      <rect width="1360" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="230" height="60" rx="8" fill="#1d4ed8" />
+      <text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">R7 · Kiểm toán / Thanh tra</text>
+      <text x="16" y="46" fill="#dbeafe" font-family="monospace" font-size="11">Khởi điểm: SCR-33</text>
+      <text x="250" y="25" fill="#0f172a" font-family="sans-serif" font-size="12" font-weight="700">Điện thoại (Bottom Nav): SCR-02, SCR-03, SCR-06, SCR-09, SCR-37</text>
+      <text x="250" y="45" fill="#475569" font-family="monospace" font-size="11">Sidebar Máy tính: SCR-01, SCR-07, SCR-31, SCR-33, SCR-36</text>
+    </g>
+</svg>

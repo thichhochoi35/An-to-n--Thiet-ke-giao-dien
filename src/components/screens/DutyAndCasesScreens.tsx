@@ -158,7 +158,10 @@ export const Screen07CaseList: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
 
 export const Screen08CaseDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
   const c = ctx.cases.find((item) => item.id === ctx.selectedCaseId) ?? ctx.cases[0];
-  const fTrans = ctx.getFeature('CASE-05');
+  const fNote = ctx.getFeature('CASE-05');
+  const fClose = ctx.getFeature('CASE-08');
+  const fReopen = ctx.getFeature('CASE-09');
+  const fExport = ctx.getFeature('CASE-10');
   const [entryNote, setEntryNote] = useState('Đã hoàn tất kiểm tra hiện trường và ổn định trật tự khu vực.');
 
   if (!c) return null;
@@ -180,7 +183,7 @@ export const Screen08CaseDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
       <div className="lg:col-span-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="font-mono text-xs font-bold text-slate-500">{c.code}</span>
+            <span className="font-mono text-xs font-bold text-slate-500">{c.code} · CASE-01, CASE-03, CASE-04, CASE-06, CASE-07</span>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">{c.title}</h2>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">
@@ -189,13 +192,13 @@ export const Screen08CaseDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
         </div>
         <p className="text-sm text-slate-700 dark:text-slate-300">{c.summary}</p>
         <div className="text-xs text-slate-500 font-mono">
-          Khu vực: {c.zone_name} · Phụ trách: {c.assignee_name} ({c.assignee_role}) · Tạo lúc: {formatVnDateTime(c.created_at)}
+          Khu vực: {c.zone_name} · Phụ trách (CASE-06): {c.assignee_name} ({c.assignee_role}) · Tạo lúc: {formatVnDateTime(c.created_at)}
         </div>
 
         <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
           <h3 className="text-sm font-bold flex items-center gap-2">
             <FolderOpen className="w-4 h-4 text-blue-600" aria-hidden="true" />
-            Nhật ký diễn biến xử lý (CASE-04)
+            Ghi diễn biến xử lý (CASE-05)
           </h3>
           <div className="space-y-2">
             {c.entries.map((ent) => (
@@ -212,7 +215,7 @@ export const Screen08CaseDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
       </div>
 
       <aside className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-        <h3 className="text-base font-bold">Chuyển trạng thái vụ việc (CASE-05)</h3>
+        <h3 className="text-base font-bold">Xử lý hồ sơ vụ việc (CASE-05, 08, 09, 10)</h3>
         <textarea
           rows={3}
           value={entryNote}
@@ -220,17 +223,46 @@ export const Screen08CaseDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
           className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-2.5 text-sm"
         />
         <div className="space-y-2">
-          {(['IN_PROGRESS', 'WAITING', 'CLOSED', 'REOPENED', 'CANCELLED'] as CaseState[]).map((st) => (
-            <FeatureActionButton
-              key={st}
-              feature={fTrans}
-              variant={st === 'CLOSED' ? 'primary' : 'secondary'}
-              className="w-full justify-start"
-              onClick={() => void handleTransition(st)}
-            >
-              Chuyển sang {st}
-            </FeatureActionButton>
-          ))}
+          <FeatureActionButton
+            feature={fNote}
+            variant="secondary"
+            className="w-full justify-start"
+            onClick={() => void handleTransition('IN_PROGRESS')}
+          >
+            Ghi diễn biến / Đang xử lý (CASE-05)
+          </FeatureActionButton>
+          <FeatureActionButton
+            feature={fNote}
+            variant="secondary"
+            className="w-full justify-start"
+            onClick={() => void handleTransition('WAITING')}
+          >
+            Chuyển sang WAITING (CASE-07)
+          </FeatureActionButton>
+          <FeatureActionButton
+            feature={fClose}
+            variant="primary"
+            className="w-full justify-start"
+            onClick={() => void handleTransition('CLOSED')}
+          >
+            Đóng vụ việc CLOSED (CASE-08)
+          </FeatureActionButton>
+          <FeatureActionButton
+            feature={fReopen}
+            variant="secondary"
+            className="w-full justify-start"
+            onClick={() => void handleTransition('REOPENED')}
+          >
+            Mở lại vụ việc REOPENED (CASE-09)
+          </FeatureActionButton>
+          <FeatureActionButton
+            feature={fExport}
+            variant="secondary"
+            className="w-full justify-start"
+            onClick={() => ctx.pushToast(`Đã xuất báo cáo hồ sơ ${c.code} (CASE-10 · P1).`)}
+          >
+            Xuất báo cáo vụ việc (CASE-10 · P1)
+          </FeatureActionButton>
         </div>
       </aside>
     </div>

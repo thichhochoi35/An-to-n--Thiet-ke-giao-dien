@@ -1,0 +1,49 @@
+{
+  "data": {
+    "system_state": "UNKNOWN",
+    "open_alerts_count": 4,
+    "broken_cameras_count": 2,
+    "active_shift": {
+      "id": "shift-20261202-am",
+      "shift_name": "Ca Sáng (06:30 – 12:30)",
+      "date_label": "02/12/2026",
+      "assignee_name": "Phạm Văn Hùng",
+      "role": "R4",
+      "checked_in": false,
+      "audio_permission_granted": false,
+      "push_verified": false,
+      "handover_note": "Ca đêm bàn giao: Khu vực Phòng thí nghiệm đang bảo trì CAM-LAB-01 theo kế hoạch tuần.",
+      "escalation_order": [
+        {
+          "step": "S0",
+          "role": "R4",
+          "wait_seconds": 60
+        },
+        {
+          "step": "S1",
+          "role": "R4",
+          "wait_seconds": 60
+        },
+        {
+          "step": "S2",
+          "role": "R2",
+          "wait_seconds": 90
+        },
+        {
+          "step": "S3",
+          "role": "R5",
+          "wait_seconds": 120
+        },
+        {
+          "step": "S4",
+          "role": "R6",
+          "wait_seconds": 180
+        }
+      ],
+      "is_mock": true
+    },
+    "is_mock": true
+  },
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

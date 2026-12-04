@@ -125,21 +125,22 @@ export default function App() {
   );
 
   const refreshData = useCallback(async () => {
+    const client = apiClient;
     const [al, cam, zn, ev, cs, ap, sig, inc, dr, sh, lbl, usr, aud, dlr] = await Promise.all([
-      mockClientSingleton.getAlerts(),
-      mockClientSingleton.getCameras(),
-      mockClientSingleton.getZones(),
-      mockClientSingleton.getEvents(),
-      mockClientSingleton.getCases(),
-      mockClientSingleton.getApprovals(),
-      mockClientSingleton.getSignals(),
-      mockClientSingleton.getIncidents(),
-      mockClientSingleton.getDrills(),
-      mockClientSingleton.getDutyShift(),
-      mockClientSingleton.getLabelingTasks(),
-      mockClientSingleton.getUsers(),
-      mockClientSingleton.getAuditLogs(),
-      mockClientSingleton.getDownloadRequests(),
+      client.getAlerts(),
+      client.getCameras(),
+      client.getZones(),
+      client.getEvents(),
+      client.getCases(),
+      client.getApprovals(),
+      client.getSignals(),
+      client.getIncidents(),
+      client.getDrills(),
+      client.getDutyShift(),
+      client.getLabelingTasks(),
+      client.getUsers(),
+      client.getAuditLogs(),
+      client.getDownloadRequests(),
     ]);
     setAlerts(al.data);
     setCameras(cam.data);
@@ -155,7 +156,7 @@ export default function App() {
     setUsers(usr.data);
     setAuditLogs(aud.data);
     setDownloadRequests(dlr.data);
-  }, []);
+  }, [apiClient]);
 
   const pushToast = useCallback((msg: string) => {
     setToastMsg(msg);

@@ -1,0 +1,2694 @@
+{
+  "version": "ui-v1.0.2",
+  "generated_at": "2026-12-03T18:50:00+07:00",
+  "figma_cloud_url": null,
+  "figma_status": "PENDING_EXTERNAL_FIGMA_CLOUD_PUBLISH",
+  "total_screens": 37,
+  "total_registry_codes": 182,
+  "viewports": [
+    "desktop (1440px)",
+    "tablet (820px)",
+    "mobile (390px)",
+    "guardroom_3m (SCR-02, SCR-03, SCR-05)"
+  ],
+  "des05_states": [
+    "LOADING",
+    "EMPTY",
+    "ERROR",
+    "SSE_DISCONNECTED",
+    "DEGRADED",
+    "SHADOW_MODE",
+    "DEVELOPING",
+    "FORBIDDEN",
+    "OVERDUE",
+    "MAINTENANCE"
+  ],
+  "screens": [
+    {
+      "id": "SCR-01",
+      "title": "Đăng nhập, đổi mật khẩu, hết phiên",
+      "roles": "ALL",
+      "featureCodes": [
+        "USER-04",
+        "USER-05",
+        "USER-06"
+      ],
+      "priorityDevices": "Điện thoại, máy tính",
+      "batch": "D1",
+      "group": "Xác thực & Thiết bị",
+      "svg_export": "/design/exports/screens/SCR-01.svg",
+      "features": [
+        {
+          "code": "USER-04",
+          "name": "Đổi mật khẩu",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        },
+        {
+          "code": "USER-05",
+          "name": "Thu hồi phiên",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        },
+        {
+          "code": "USER-06",
+          "name": "MFA",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-02",
+      "title": "Dashboard tổng quan",
+      "roles": [
+        "R1",
+        "R2",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "featureCodes": [
+        "DASH-01",
+        "DASH-02",
+        "DASH-03",
+        "DASH-04",
+        "DASH-05",
+        "DASH-06",
+        "DASH-07",
+        "DASH-08",
+        "DASH-09"
+      ],
+      "priorityDevices": "Điện thoại, phòng trực",
+      "batch": "D1",
+      "guardroomCapable": true,
+      "safetyCritical": true,
+      "hasShadowBanner": true,
+      "group": "Giám sát & Cảnh báo",
+      "svg_export": "/design/exports/screens/SCR-02.svg",
+      "features": [
+        {
+          "code": "DASH-01",
+          "name": "Trạng thái giám sát",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "DASH-02",
+          "name": "Cảnh báo cần xử lý",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "DASH-03",
+          "name": "Vụ việc đang xử lý",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "DASH-04",
+          "name": "Trạng thái AI",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        },
+        {
+          "code": "DASH-05",
+          "name": "Trạng thái hệ thống",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        },
+        {
+          "code": "DASH-06",
+          "name": "Hoạt động gần đây",
+          "phase": "MVP",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "DASH-07",
+          "name": "Tình trạng khu vực",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "DASH-08",
+          "name": "Người trực hiện tại",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        },
+        {
+          "code": "DASH-09",
+          "name": "Chế độ tín hiệu hiện hành",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-03",
+      "title": "Trung tâm cảnh báo",
+      "roles": [
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "ALT-01",
+        "ALT-03",
+        "ALT-05",
+        "ALT-07",
+        "ALT-09",
+        "ALT-11"
+      ],
+      "priorityDevices": "Điện thoại, phòng trực",
+      "batch": "D2",
+      "guardroomCapable": true,
+      "safetyCritical": true,
+      "hasShadowBanner": true,
+      "group": "Giám sát & Cảnh báo",
+      "svg_export": "/design/exports/screens/SCR-03.svg",
+      "features": [
+        {
+          "code": "ALT-01",
+          "name": "Danh sách cảnh báo",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-03",
+          "name": "Phân loại mức 1–4 và nhóm",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-05",
+          "name": "Theo dõi hạn",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "ALT-07",
+          "name": "Gộp cảnh báo trùng",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-09",
+          "name": "Tạm hoãn",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-11",
+          "name": "Gộp thông báo theo giờ",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-04",
+      "title": "Chi tiết cảnh báo và xác minh",
+      "roles": [
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "ALT-02",
+        "ALT-04",
+        "ALT-08",
+        "ALT-10",
+        "VER-01",
+        "VER-02",
+        "VER-03",
+        "VER-04",
+        "VER-05",
+        "VER-06",
+        "VER-07",
+        "VER-08",
+        "VER-09",
+        "VER-10",
+        "VER-11",
+        "VER-12",
+        "EVD-01",
+        "EVD-02",
+        "EVD-04"
+      ],
+      "priorityDevices": "Điện thoại",
+      "batch": "D2",
+      "safetyCritical": true,
+      "hasShadowBanner": true,
+      "group": "Giám sát & Cảnh báo",
+      "svg_export": "/design/exports/screens/SCR-04.svg",
+      "features": [
+        {
+          "code": "ALT-02",
+          "name": "Chi tiết cảnh báo",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-04",
+          "name": "Tiếp nhận",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-08",
+          "name": "Nâng mức",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-10",
+          "name": "Lịch sử thông báo",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "VER-01",
+          "name": "Xem chi tiết sự kiện",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-02",
+          "name": "Xem clip bằng chứng",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-03",
+          "name": "Xem ảnh bằng chứng",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-04",
+          "name": "Dòng thời gian",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-05",
+          "name": "Kết quả xác minh",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-06",
+          "name": "Mã lý do",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-07",
+          "name": "Ghi nhận hành động",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-08",
+          "name": "Chuyển người xử lý",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-09",
+          "name": "Theo dõi xử lý",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-10",
+          "name": "Yêu cầu bổ sung thông tin",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": false
+        },
+        {
+          "code": "VER-11",
+          "name": "Biên bản xác minh",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        },
+        {
+          "code": "VER-12",
+          "name": "Đính kèm tài liệu",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        },
+        {
+          "code": "EVD-01",
+          "name": "Cắt clip bằng chứng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "EVD-02",
+          "name": "Siêu dữ liệu và mã băm",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "EVD-04",
+          "name": "Hình mờ động",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-03",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-05",
+      "title": "Báo động toàn màn hình (Mức 1, ESCALATION_EXHAUSTED)",
+      "roles": [
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "ALT-04",
+        "ALT-05",
+        "ALT-06"
+      ],
+      "priorityDevices": "Điện thoại, phòng trực",
+      "batch": "D2",
+      "guardroomCapable": true,
+      "safetyCritical": true,
+      "hasShadowBanner": true,
+      "group": "Giám sát & Cảnh báo",
+      "svg_export": "/design/exports/screens/SCR-05.svg",
+      "features": [
+        {
+          "code": "ALT-04",
+          "name": "Tiếp nhận",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-16",
+          "typeD": false
+        },
+        {
+          "code": "ALT-05",
+          "name": "Theo dõi hạn",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "ALT-06",
+          "name": "Leo thang",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-06",
+      "title": "Nhận ca và kiểm tra sẵn sàng",
+      "roles": [
+        "R4"
+      ],
+      "featureCodes": [
+        "DUTY-06",
+        "NOT-05"
+      ],
+      "priorityDevices": "Điện thoại",
+      "batch": "D2",
+      "safetyCritical": true,
+      "group": "Ca trực & Vụ việc",
+      "svg_export": "/design/exports/screens/SCR-06.svg",
+      "features": [
+        {
+          "code": "NOT-05",
+          "name": "Kiểm tra sẵn sàng",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "DUTY-06",
+          "name": "Nhận ca",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-07",
+      "title": "Danh sách vụ việc",
+      "roles": [
+        "R4",
+        "R5",
+        "R7"
+      ],
+      "featureCodes": [
+        "CASE-02"
+      ],
+      "priorityDevices": "Máy tính, điện thoại",
+      "batch": "D2",
+      "group": "Ca trực & Vụ việc",
+      "svg_export": "/design/exports/screens/SCR-07.svg",
+      "features": [
+        {
+          "code": "CASE-02",
+          "name": "Danh sách vụ việc",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-08",
+      "title": "Chi tiết vụ việc",
+      "roles": [
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "CASE-01",
+        "CASE-03",
+        "CASE-04",
+        "CASE-05",
+        "CASE-06",
+        "CASE-07",
+        "CASE-08",
+        "CASE-09",
+        "CASE-10"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D2",
+      "group": "Ca trực & Vụ việc",
+      "svg_export": "/design/exports/screens/SCR-08.svg",
+      "features": [
+        {
+          "code": "CASE-01",
+          "name": "Tạo hồ sơ vụ việc",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-03",
+          "name": "Chi tiết vụ việc",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-04",
+          "name": "Liên kết sự kiện",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-05",
+          "name": "Ghi diễn biến",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-06",
+          "name": "Giao người phụ trách",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-07",
+          "name": "Theo dõi tiến độ",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-08",
+          "name": "Đóng vụ việc",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-09",
+          "name": "Mở lại vụ việc",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        },
+        {
+          "code": "CASE-10",
+          "name": "Xuất báo cáo vụ việc",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-09",
+      "title": "Báo sự việc thủ công",
+      "roles": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "CASE-12"
+      ],
+      "priorityDevices": "Điện thoại",
+      "batch": "D2",
+      "safetyCritical": true,
+      "group": "Ca trực & Vụ việc",
+      "svg_export": "/design/exports/screens/SCR-09.svg",
+      "features": [
+        {
+          "code": "CASE-12",
+          "name": "Báo sự việc thủ công",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-19",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-10",
+      "title": "Bàn giao ca",
+      "roles": [
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "DUTY-03"
+      ],
+      "priorityDevices": "Điện thoại",
+      "batch": "D2",
+      "group": "Ca trực & Vụ việc",
+      "svg_export": "/design/exports/screens/SCR-10.svg",
+      "features": [
+        {
+          "code": "DUTY-03",
+          "name": "Bàn giao ca",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-11",
+      "title": "Lịch trực và thứ tự leo thang",
+      "roles": [
+        "R5",
+        "R1"
+      ],
+      "featureCodes": [
+        "DUTY-01",
+        "DUTY-02",
+        "DUTY-04",
+        "DUTY-05",
+        "NOT-02",
+        "NOT-06"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D2",
+      "group": "Ca trực & Vụ việc",
+      "svg_export": "/design/exports/screens/SCR-11.svg",
+      "features": [
+        {
+          "code": "NOT-02",
+          "name": "Người nhận theo lịch trực",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "NOT-06",
+          "name": "Chính sách leo thang",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "DUTY-01",
+          "name": "Lịch trực",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        },
+        {
+          "code": "DUTY-02",
+          "name": "Thứ tự leo thang",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        },
+        {
+          "code": "DUTY-04",
+          "name": "Người trực dự phòng",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        },
+        {
+          "code": "DUTY-05",
+          "name": "Lịch sử trực",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-12",
+      "title": "Danh sách camera và trạng thái",
+      "roles": [
+        "R1",
+        "R2"
+      ],
+      "featureCodes": [
+        "CAM-01",
+        "CAM-07",
+        "CAM-08"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Camera, Khu vực & Chất lượng",
+      "svg_export": "/design/exports/screens/SCR-12.svg",
+      "features": [
+        {
+          "code": "CAM-01",
+          "name": "Danh sách camera",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        },
+        {
+          "code": "CAM-07",
+          "name": "Lịch sử trạng thái camera",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        },
+        {
+          "code": "CAM-08",
+          "name": "Giới hạn kết nối",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-13",
+      "title": "Chi tiết, thêm, sửa camera, kiểm định",
+      "roles": [
+        "R1"
+      ],
+      "featureCodes": [
+        "CAM-02",
+        "CAM-03",
+        "CAM-04",
+        "CAM-05",
+        "CAM-09",
+        "CAM-10"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Camera, Khu vực & Chất lượng",
+      "svg_export": "/design/exports/screens/SCR-13.svg",
+      "features": [
+        {
+          "code": "CAM-02",
+          "name": "Thêm camera",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        },
+        {
+          "code": "CAM-03",
+          "name": "Sửa camera",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        },
+        {
+          "code": "CAM-04",
+          "name": "Kích hoạt hoặc vô hiệu hóa camera",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        },
+        {
+          "code": "CAM-05",
+          "name": "Kiểm tra kết nối",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        },
+        {
+          "code": "CAM-09",
+          "name": "Bảo trì có thời hạn",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-22",
+          "typeD": false
+        },
+        {
+          "code": "CAM-10",
+          "name": "Kiểm định camera",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-14",
+      "title": "Xem trực tiếp",
+      "roles": [
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "CAM-06",
+        "EVD-04"
+      ],
+      "priorityDevices": "Điện thoại, máy tính",
+      "batch": "D1",
+      "safetyCritical": true,
+      "group": "Camera, Khu vực & Chất lượng",
+      "svg_export": "/design/exports/screens/SCR-14.svg",
+      "features": [
+        {
+          "code": "CAM-06",
+          "name": "Xem trực tiếp",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-03",
+          "typeD": false
+        },
+        {
+          "code": "EVD-04",
+          "name": "Hình mờ động",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-03",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-15",
+      "title": "Khu vực, vùng quan sát, vùng che riêng tư",
+      "roles": [
+        "R1",
+        "R2"
+      ],
+      "featureCodes": [
+        "ZONE-01",
+        "ZONE-02",
+        "ZONE-03",
+        "ZONE-04",
+        "ZONE-05",
+        "ZONE-06",
+        "ZONE-07"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Camera, Khu vực & Chất lượng",
+      "svg_export": "/design/exports/screens/SCR-15.svg",
+      "features": [
+        {
+          "code": "ZONE-01",
+          "name": "Danh sách khu vực",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "ZONE-02",
+          "name": "Thêm hoặc sửa khu vực",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "ZONE-03",
+          "name": "Gán camera vào khu vực",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "ZONE-04",
+          "name": "Vùng quan sát",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": false
+        },
+        {
+          "code": "ZONE-05",
+          "name": "Vùng che riêng tư",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-02",
+          "typeD": true
+        },
+        {
+          "code": "ZONE-06",
+          "name": "Trạng thái khu vực",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "ZONE-07",
+          "name": "Ngưỡng theo khu vực",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-16",
+      "title": "Chất lượng hình ảnh và đồng bộ giờ",
+      "roles": [
+        "R1"
+      ],
+      "featureCodes": [
+        "QLT-01",
+        "QLT-02",
+        "QLT-03",
+        "QLT-04",
+        "QLT-05",
+        "QLT-06",
+        "QLT-07"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Camera, Khu vực & Chất lượng",
+      "svg_export": "/design/exports/screens/SCR-16.svg",
+      "features": [
+        {
+          "code": "QLT-01",
+          "name": "Độ sáng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-04",
+          "typeD": false
+        },
+        {
+          "code": "QLT-02",
+          "name": "Độ rõ",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-04",
+          "typeD": false
+        },
+        {
+          "code": "QLT-03",
+          "name": "Hình đứng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-04",
+          "typeD": false
+        },
+        {
+          "code": "QLT-04",
+          "name": "Camera bị che",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-04",
+          "typeD": false
+        },
+        {
+          "code": "QLT-05",
+          "name": "Thay đổi góc nhìn",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        },
+        {
+          "code": "QLT-06",
+          "name": "Đánh giá khả năng quan sát",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        },
+        {
+          "code": "QLT-07",
+          "name": "Đồng bộ giờ",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-04",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-17",
+      "title": "Danh sách sự kiện",
+      "roles": [
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "featureCodes": [
+        "EVT-01"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "hasShadowBanner": true,
+      "group": "Sự kiện & Gán nhãn AI",
+      "svg_export": "/design/exports/screens/SCR-17.svg",
+      "features": [
+        {
+          "code": "EVT-01",
+          "name": "Danh sách sự kiện",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-18",
+      "title": "Chi tiết sự kiện, dòng thời gian leo thang",
+      "roles": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "featureCodes": [
+        "EVT-02",
+        "EVD-01",
+        "VID-01",
+        "VID-02",
+        "VID-03",
+        "VID-04",
+        "VID-05",
+        "VID-06",
+        "VID-07",
+        "VID-08",
+        "VID-09",
+        "AUD-01",
+        "AUD-02",
+        "AUD-03",
+        "AUD-04",
+        "AUD-05",
+        "AUD-06",
+        "AUD-07",
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "hasShadowBanner": true,
+      "group": "Sự kiện & Gán nhãn AI",
+      "svg_export": "/design/exports/screens/SCR-18.svg",
+      "features": [
+        {
+          "code": "EVT-02",
+          "name": "Chi tiết sự kiện",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "EVD-01",
+          "name": "Cắt clip bằng chứng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "VID-01",
+          "name": "Người và theo dõi",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-05",
+          "typeD": false
+        },
+        {
+          "code": "VID-02",
+          "name": "Tiếp xúc, va chạm",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-05",
+          "typeD": false
+        },
+        {
+          "code": "VID-03",
+          "name": "Xô đẩy, giằng co",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-06",
+          "typeD": false
+        },
+        {
+          "code": "VID-04",
+          "name": "Đấm, đá, vung tay chân nhanh",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-06",
+          "typeD": false
+        },
+        {
+          "code": "VID-05",
+          "name": "Ngã đột ngột",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-05",
+          "typeD": false
+        },
+        {
+          "code": "VID-06",
+          "name": "Ngã quỵ",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-06",
+          "typeD": false
+        },
+        {
+          "code": "VID-07",
+          "name": "Nằm hoặc bất động kéo dài",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-06",
+          "typeD": false
+        },
+        {
+          "code": "VID-08",
+          "name": "Vây quanh (thử nghiệm)",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-06",
+          "typeD": false
+        },
+        {
+          "code": "VID-09",
+          "name": "Chạy tán loạn",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        },
+        {
+          "code": "AUD-01",
+          "name": "Hét, la lớn",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-07",
+          "typeD": false
+        },
+        {
+          "code": "AUD-02",
+          "name": "Khóc, kêu cứu",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-07",
+          "typeD": false
+        },
+        {
+          "code": "AUD-03",
+          "name": "Va đập mạnh",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-07",
+          "typeD": false
+        },
+        {
+          "code": "AUD-04",
+          "name": "Tiếng động lớn đột ngột",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-07",
+          "typeD": false
+        },
+        {
+          "code": "AUD-05",
+          "name": "To tiếng kéo dài",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-07",
+          "typeD": false
+        },
+        {
+          "code": "AUD-06",
+          "name": "Từ khóa nhóm A: kêu cứu (thử nghiệm, chỉ SHADOW)",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-08",
+          "typeD": false
+        },
+        {
+          "code": "AUD-07",
+          "name": "Từ khóa nhóm B: đe dọa nghiêm trọng (thử nghiệm, chỉ SHADOW)",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-08",
+          "typeD": false
+        },
+        {
+          "code": "R-01",
+          "name": "S3 và âm thanh hoặc từ khóa kêu cứu: Mức 1",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-02",
+          "name": "S3 rồi S4 (ngã quỵ, nằm bất động): Mức 1",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-03",
+          "name": "Ngã kèm tiếng kêu cứu: Mức 1",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-04",
+          "name": "S3 một mình: Mức 2",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-05",
+          "name": "Nằm bất động từ 20 giây sau ngã: Mức 2",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-06",
+          "name": "S2 và vây quanh: Mức 2",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-07",
+          "name": "S2 một mình: Mức 3",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-08",
+          "name": "Âm thanh hoặc từ khóa đơn lẻ: tối đa Mức 3",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-09",
+          "name": "S1 hoặc va đập đơn lẻ: Mức 4",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-10",
+          "name": "Ngã ngắn tự đứng dậy: Mức 4",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-11",
+          "name": "Nâng mức trong cửa sổ gộp",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-12",
+          "name": "Chống lặp, cooldown",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-13",
+          "name": "Trần mức",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-14",
+          "name": "Chất lượng hình thấp",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-19",
+      "title": "Gán nhãn: hàng đợi và gán nhãn",
+      "roles": [
+        "R3"
+      ],
+      "featureCodes": [
+        "LBL-01",
+        "LBL-02",
+        "LBL-03",
+        "LBL-04"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Sự kiện & Gán nhãn AI",
+      "svg_export": "/design/exports/screens/SCR-19.svg",
+      "features": [
+        {
+          "code": "LBL-01",
+          "name": "Hàng đợi gán nhãn",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        },
+        {
+          "code": "LBL-02",
+          "name": "Gán nhãn",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        },
+        {
+          "code": "LBL-03",
+          "name": "Nhãn thời điểm",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        },
+        {
+          "code": "LBL-04",
+          "name": "Gán nhãn kép",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-20",
+      "title": "Báo sự việc AI bỏ sót",
+      "roles": [
+        "R3",
+        "R5"
+      ],
+      "featureCodes": [
+        "LBL-06"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Sự kiện & Gán nhãn AI",
+      "svg_export": "/design/exports/screens/SCR-20.svg",
+      "features": [
+        {
+          "code": "LBL-06",
+          "name": "Báo sự việc AI bỏ sót",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-21",
+      "title": "Bộ dữ liệu và chỉ số chất lượng AI",
+      "roles": [
+        "R1",
+        "R3",
+        "R5"
+      ],
+      "featureCodes": [
+        "LBL-05",
+        "LBL-07",
+        "REP-08"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Sự kiện & Gán nhãn AI",
+      "svg_export": "/design/exports/screens/SCR-21.svg",
+      "features": [
+        {
+          "code": "LBL-05",
+          "name": "Quản lý bộ dữ liệu",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        },
+        {
+          "code": "LBL-07",
+          "name": "Tính chỉ số chất lượng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        },
+        {
+          "code": "REP-08",
+          "name": "Chất lượng AI",
+          "phase": "MVP",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-22",
+      "title": "Replay",
+      "roles": [
+        "R1",
+        "R3"
+      ],
+      "featureCodes": [
+        "LBL-08",
+        "LBL-09"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Sự kiện & Gán nhãn AI",
+      "svg_export": "/design/exports/screens/SCR-22.svg",
+      "features": [
+        {
+          "code": "LBL-08",
+          "name": "Replay thủ công",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-11",
+          "typeD": false
+        },
+        {
+          "code": "LBL-09",
+          "name": "Replay tự động",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-23",
+      "title": "Mô hình, phiên bản, chế độ tín hiệu",
+      "roles": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "featureCodes": [
+        "AI-01",
+        "AI-02",
+        "AI-03",
+        "AI-04",
+        "AI-05",
+        "AI-06",
+        "AI-07",
+        "AI-08",
+        "DASH-09"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Mô hình, Quy tắc & Duyệt",
+      "svg_export": "/design/exports/screens/SCR-23.svg",
+      "features": [
+        {
+          "code": "DASH-09",
+          "name": "Chế độ tín hiệu hiện hành",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "AI-01",
+          "name": "Danh sách mô hình",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-05",
+          "typeD": false
+        },
+        {
+          "code": "AI-02",
+          "name": "Phiên bản mô hình",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-05",
+          "typeD": false
+        },
+        {
+          "code": "AI-03",
+          "name": "Trạng thái AI Worker",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-05",
+          "typeD": false
+        },
+        {
+          "code": "AI-04",
+          "name": "Bật tắt loại tín hiệu",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "AI-05",
+          "name": "Chế độ SHADOW",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "AI-06",
+          "name": "Chế độ ALERT_LOW",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-21",
+          "typeD": true
+        },
+        {
+          "code": "AI-07",
+          "name": "Chế độ ALERT_FULL",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-21",
+          "typeD": true
+        },
+        {
+          "code": "AI-08",
+          "name": "Đề xuất hạ chế độ",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-21",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-24",
+      "title": "Quy tắc và ngưỡng",
+      "roles": [
+        "R1",
+        "R5"
+      ],
+      "featureCodes": [
+        "RULE-01",
+        "RULE-02",
+        "RULE-03",
+        "RULE-04",
+        "RULE-05",
+        "RULE-06",
+        "RULE-07",
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Mô hình, Quy tắc & Duyệt",
+      "svg_export": "/design/exports/screens/SCR-24.svg",
+      "features": [
+        {
+          "code": "RULE-01",
+          "name": "Danh sách quy tắc",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "RULE-02",
+          "name": "Phiên bản quy tắc",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "RULE-03",
+          "name": "Ngưỡng tín hiệu",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": true
+        },
+        {
+          "code": "RULE-04",
+          "name": "Cửa sổ thời gian",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": true
+        },
+        {
+          "code": "RULE-05",
+          "name": "Chống lặp",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "RULE-06",
+          "name": "Kiểm tra quy tắc bằng Replay",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-21",
+          "typeD": false
+        },
+        {
+          "code": "RULE-07",
+          "name": "Ngữ cảnh giờ học",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        },
+        {
+          "code": "R-01",
+          "name": "S3 và âm thanh hoặc từ khóa kêu cứu: Mức 1",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-02",
+          "name": "S3 rồi S4 (ngã quỵ, nằm bất động): Mức 1",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-03",
+          "name": "Ngã kèm tiếng kêu cứu: Mức 1",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-04",
+          "name": "S3 một mình: Mức 2",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-05",
+          "name": "Nằm bất động từ 20 giây sau ngã: Mức 2",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-06",
+          "name": "S2 và vây quanh: Mức 2",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-07",
+          "name": "S2 một mình: Mức 3",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-08",
+          "name": "Âm thanh hoặc từ khóa đơn lẻ: tối đa Mức 3",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-09",
+          "name": "S1 hoặc va đập đơn lẻ: Mức 4",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-10",
+          "name": "Ngã ngắn tự đứng dậy: Mức 4",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-11",
+          "name": "Nâng mức trong cửa sổ gộp",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-12",
+          "name": "Chống lặp, cooldown",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-13",
+          "name": "Trần mức",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-14",
+          "name": "Chất lượng hình thấp",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-09",
+          "typeD": false
+        },
+        {
+          "code": "R-15",
+          "name": "Ngữ cảnh giờ học, khu vực",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-25",
+      "title": "Danh mục từ khóa",
+      "roles": [
+        "R2",
+        "R5"
+      ],
+      "featureCodes": [
+        "AI-09",
+        "AUD-06",
+        "AUD-07"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Mô hình, Quy tắc & Duyệt",
+      "svg_export": "/design/exports/screens/SCR-25.svg",
+      "features": [
+        {
+          "code": "AI-09",
+          "name": "Danh mục từ khóa",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-08",
+          "typeD": true
+        },
+        {
+          "code": "AUD-06",
+          "name": "Từ khóa nhóm A: kêu cứu (thử nghiệm, chỉ SHADOW)",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-08",
+          "typeD": false
+        },
+        {
+          "code": "AUD-07",
+          "name": "Từ khóa nhóm B: đe dọa nghiêm trọng (thử nghiệm, chỉ SHADOW)",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-08",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-26",
+      "title": "Hộp việc cần duyệt (hai người)",
+      "roles": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "featureCodes": [
+        "ZONE-05",
+        "EVD-05",
+        "AI-06",
+        "AI-07",
+        "AI-09",
+        "RULE-03",
+        "RULE-04"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Mô hình, Quy tắc & Duyệt",
+      "svg_export": "/design/exports/screens/SCR-26.svg",
+      "features": []
+    },
+    {
+      "id": "SCR-27",
+      "title": "Chính sách lưu và dung lượng",
+      "roles": [
+        "R2",
+        "R5"
+      ],
+      "featureCodes": [
+        "STORE-01",
+        "STORE-02",
+        "STORE-03",
+        "STORE-04"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Mô hình, Quy tắc & Duyệt",
+      "svg_export": "/design/exports/screens/SCR-27.svg",
+      "features": [
+        {
+          "code": "STORE-01",
+          "name": "Thư mục bằng chứng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "STORE-02",
+          "name": "Dung lượng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "STORE-03",
+          "name": "Chính sách lưu",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "STORE-04",
+          "name": "Tự động xóa",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-28",
+      "title": "Sức khỏe hệ thống và Watchdog",
+      "roles": [
+        "R1",
+        "R5"
+      ],
+      "featureCodes": [
+        "SYS-01",
+        "SYS-02",
+        "SYS-04",
+        "SYS-06",
+        "SYS-07",
+        "SYS-08",
+        "SYS-09",
+        "DASH-04",
+        "DASH-05",
+        "NOT-04"
+      ],
+      "priorityDevices": "Máy tính, phòng trực",
+      "batch": "D1",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-28.svg",
+      "features": [
+        {
+          "code": "DASH-04",
+          "name": "Trạng thái AI",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        },
+        {
+          "code": "DASH-05",
+          "name": "Trạng thái hệ thống",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        },
+        {
+          "code": "NOT-04",
+          "name": "Còi cục bộ",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "SYS-01",
+          "name": "Theo dõi thành phần",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        },
+        {
+          "code": "SYS-02",
+          "name": "Watchdog độc lập",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        },
+        {
+          "code": "SYS-04",
+          "name": "Heartbeat ngoài trường",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-22",
+          "typeD": false
+        },
+        {
+          "code": "SYS-06",
+          "name": "Sao lưu và khôi phục",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-22",
+          "typeD": false
+        },
+        {
+          "code": "SYS-07",
+          "name": "Truy cập từ xa",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-22",
+          "typeD": false
+        },
+        {
+          "code": "SYS-08",
+          "name": "Giám sát UPS và NTP",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-22",
+          "typeD": false
+        },
+        {
+          "code": "SYS-09",
+          "name": "Giám sát tải và hạ cấp",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-29",
+      "title": "Sự cố kỹ thuật",
+      "roles": [
+        "R1",
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "SYS-03"
+      ],
+      "priorityDevices": "Điện thoại, máy tính",
+      "batch": "D1",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-29.svg",
+      "features": [
+        {
+          "code": "SYS-03",
+          "name": "Cảnh báo kỹ thuật",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-13",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-30",
+      "title": "Diễn tập",
+      "roles": [
+        "R1",
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "DRL-01",
+        "DRL-02",
+        "DRL-03",
+        "DRL-04",
+        "DRL-05",
+        "NOT-07"
+      ],
+      "priorityDevices": "Điện thoại, máy tính",
+      "batch": "D1",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-30.svg",
+      "features": [
+        {
+          "code": "NOT-07",
+          "name": "Kênh thử nghiệm",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-14",
+          "typeD": false
+        },
+        {
+          "code": "DRL-01",
+          "name": "Tạo cảnh báo mô phỏng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-14",
+          "typeD": false
+        },
+        {
+          "code": "DRL-02",
+          "name": "Gắn nhãn diễn tập",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-14",
+          "typeD": false
+        },
+        {
+          "code": "DRL-03",
+          "name": "Chạy trọn chuỗi diễn tập",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-23",
+          "typeD": false
+        },
+        {
+          "code": "DRL-04",
+          "name": "Báo cáo diễn tập",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-14",
+          "typeD": false
+        },
+        {
+          "code": "DRL-05",
+          "name": "Lịch diễn tập định kỳ",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-31",
+      "title": "Báo cáo và thống kê",
+      "roles": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "featureCodes": [
+        "REP-01",
+        "REP-02",
+        "REP-03",
+        "REP-04",
+        "REP-05",
+        "REP-06",
+        "REP-07",
+        "REP-09",
+        "REP-10",
+        "REP-11",
+        "DASH-10",
+        "DASH-11",
+        "CASE-11"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D3",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-31.svg",
+      "features": [
+        {
+          "code": "DASH-10",
+          "name": "Thống kê cảnh báo",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "DASH-11",
+          "name": "Điểm nóng",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "CASE-11",
+          "name": "Thống kê vụ việc",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        },
+        {
+          "code": "REP-01",
+          "name": "Thống kê cảnh báo",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-02",
+          "name": "Thống kê theo mức",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-03",
+          "name": "Thống kê theo khu vực",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-04",
+          "name": "Thống kê xác minh",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-05",
+          "name": "Thống kê vụ việc",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-06",
+          "name": "Thời gian xử lý",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-07",
+          "name": "Điểm nóng",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-09",
+          "name": "Báo cáo vận hành",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-10",
+          "name": "Xuất báo cáo",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-25",
+          "typeD": false
+        },
+        {
+          "code": "REP-11",
+          "name": "Truy vấn dữ liệu nền",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-23",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-32",
+      "title": "Người dùng, vai trò, phân quyền",
+      "roles": [
+        "R1"
+      ],
+      "featureCodes": [
+        "USER-01",
+        "USER-02",
+        "USER-03",
+        "USER-05"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-32.svg",
+      "features": [
+        {
+          "code": "USER-01",
+          "name": "Quản lý tài khoản",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "USER-02",
+          "name": "Quản lý vai trò",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "USER-03",
+          "name": "Phân quyền",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-12",
+          "typeD": false
+        },
+        {
+          "code": "USER-05",
+          "name": "Thu hồi phiên",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-20",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-33",
+      "title": "Nhật ký kiểm toán và truy cập bằng chứng",
+      "roles": [
+        "R2",
+        "R5",
+        "R7"
+      ],
+      "featureCodes": [
+        "SYS-05",
+        "EVD-03"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-33.svg",
+      "features": [
+        {
+          "code": "EVD-03",
+          "name": "Nhật ký truy cập bằng chứng",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        },
+        {
+          "code": "SYS-05",
+          "name": "Nhật ký kiểm toán chuỗi băm",
+          "phase": "GĐ0",
+          "milestone": "M1 (tuần 8)",
+          "wp_dev": "WP-DEV-10",
+          "typeD": false
+        }
+      ]
+    },
+    {
+      "id": "SCR-34",
+      "title": "Yêu cầu và duyệt tải bằng chứng",
+      "roles": [
+        "R2",
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "EVD-05"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D2",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-34.svg",
+      "features": [
+        {
+          "code": "EVD-05",
+          "name": "Duyệt tải clip (hai người)",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-18",
+          "typeD": true
+        }
+      ]
+    },
+    {
+      "id": "SCR-35",
+      "title": "Sổ trạng thái chức năng",
+      "roles": [
+        "R1",
+        "R5"
+      ],
+      "featureCodes": [
+        "feature-status"
+      ],
+      "priorityDevices": "Máy tính",
+      "batch": "D1",
+      "group": "Hệ thống, Báo cáo & Kiểm toán",
+      "svg_export": "/design/exports/screens/SCR-35.svg",
+      "features": []
+    },
+    {
+      "id": "SCR-36",
+      "title": "Trang lỗi: 403, 404, bảo trì, mất kết nối",
+      "roles": "ALL",
+      "featureCodes": [],
+      "priorityDevices": "Mọi thiết bị",
+      "batch": "D1",
+      "group": "Xác thực & Thiết bị",
+      "svg_export": "/design/exports/screens/SCR-36.svg",
+      "features": []
+    },
+    {
+      "id": "SCR-37",
+      "title": "Cài đặt thiết bị và thông báo",
+      "roles": [
+        "R4",
+        "R5"
+      ],
+      "featureCodes": [
+        "NOT-01",
+        "NOT-03",
+        "NOT-08"
+      ],
+      "priorityDevices": "Điện thoại",
+      "batch": "D2",
+      "group": "Xác thực & Thiết bị",
+      "svg_export": "/design/exports/screens/SCR-37.svg",
+      "features": [
+        {
+          "code": "NOT-01",
+          "name": "Web Push",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "NOT-03",
+          "name": "Kênh thông báo thứ hai",
+          "phase": "MVP",
+          "milestone": "M2 (tuần 9–22)",
+          "wp_dev": "WP-DEV-17",
+          "typeD": false
+        },
+        {
+          "code": "NOT-08",
+          "name": "Email và kênh bổ sung",
+          "phase": "P1",
+          "milestone": "M4 (P1)",
+          "wp_dev": "WP-DEV-26",
+          "typeD": false
+        }
+      ]
+    }
+  ],
+  "prototype_flows": [
+    {
+      "id": "F1",
+      "title": "F1: Cảnh báo Mức 1 → Tiếp nhận 1 chạm → Xác minh CONFIRMED → Vụ việc → Đóng",
+      "batch": "D2",
+      "description": "Luồng xử lý cảnh báo khẩn cấp dành cho người trực R4 và quản lý R5.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Nhận báo động Mức 1",
+          "screenId": "SCR-05",
+          "hint": "Bấm \"Tiếp nhận ngay (1 chạm)\" tại màn hình báo động toàn màn hình."
+        },
+        {
+          "stepNumber": 2,
+          "label": "Mở xác minh & phát clip",
+          "screenId": "SCR-04",
+          "hint": "Chọn kết quả xác minh \"CONFIRMED\" (tối đa 3 thao tác)."
+        },
+        {
+          "stepNumber": 3,
+          "label": "Tạo và đóng vụ việc",
+          "screenId": "SCR-08",
+          "hint": "Chuyển trạng thái vụ việc sang CLOSED kèm ghi chú xử lý."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "F2: Cảnh báo quá hạn → Leo thang từng bước → ESCALATION_EXHAUSTED → Tiếp nhận",
+      "batch": "D2",
+      "description": "Kiểm thử cơ chế leo thang S0→S4 khi quá hạn tiếp nhận.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Theo dõi đồng hồ quá hạn",
+          "screenId": "SCR-03",
+          "hint": "Kích hoạt mô phỏng leo thang S1→S4 trên cảnh báo quá hạn."
+        },
+        {
+          "stepNumber": 2,
+          "label": "Báo động ESCALATION_EXHAUSTED",
+          "screenId": "SCR-05",
+          "hint": "Màn hình báo động toàn màn hình phát âm lặp đến khi tiếp nhận."
+        },
+        {
+          "stepNumber": 3,
+          "label": "Người trực tiếp nhận xử lý",
+          "screenId": "SCR-04",
+          "hint": "Xác nhận tiếp nhận để dừng chuông và ghi nhận dòng thời gian."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "F3: Nhận ca → Kiểm tra sẵn sàng → Gửi thử Web Push → Bàn giao ca",
+      "batch": "D2",
+      "description": "Chu trình đầu ca và cuối ca của người trực R4.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Nhận ca & xin quyền âm thanh",
+          "screenId": "SCR-06",
+          "hint": "Thực hiện kiểm tra sẵn sàng và cấp quyền phát âm báo."
+        },
+        {
+          "stepNumber": 2,
+          "label": "Gửi thử thông báo đẩy Web Push",
+          "screenId": "SCR-37",
+          "hint": "Đăng ký thiết bị và bấm \"Gửi thử Web Push\"."
+        },
+        {
+          "stepNumber": 3,
+          "label": "Bàn giao ca cuối buổi",
+          "screenId": "SCR-10",
+          "hint": "Ghi nhận bàn giao các mục tồn đọng cho ca kế tiếp."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "F4: Camera mất kết nối → Khu vực suy giảm → Sự cố kỹ thuật → Khôi phục",
+      "batch": "D1",
+      "description": "Giám sát sự cố kỹ thuật tách biệt khỏi cảnh báo khẩn cấp (GĐ0).",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Camera mất kết nối (OFFLINE)",
+          "screenId": "SCR-12",
+          "hint": "Xem camera lỗi hiển thị nổi bật trên đầu danh sách."
+        },
+        {
+          "stepNumber": 2,
+          "label": "Khu vực chuyển Giám sát suy giảm",
+          "screenId": "SCR-15",
+          "hint": "Kiểm tra trạng thái DEGRADED của khu vực liên quan."
+        },
+        {
+          "stepNumber": 3,
+          "label": "Xử lý sự cố kỹ thuật & khôi phục",
+          "screenId": "SCR-29",
+          "hint": "Ghi nhận xử lý sự cố và khôi phục camera về ONLINE."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "F5: Gán nhãn sự kiện SHADOW → Báo AI bỏ sót → Xem chỉ số chất lượng",
+      "batch": "D1",
+      "description": "Luồng đánh giá và kiểm soát chất lượng AI cho vai trò R3.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Gán nhãn hàng đợi SHADOW",
+          "screenId": "SCR-19",
+          "hint": "Gán nhãn đúng/nhiễu cho bản ghi mẫu ở chế độ SHADOW."
+        },
+        {
+          "stepNumber": 2,
+          "label": "Báo sự việc AI bỏ sót",
+          "screenId": "SCR-20",
+          "hint": "Gửi báo cáo sự việc mà AI chưa phát hiện."
+        },
+        {
+          "stepNumber": 3,
+          "label": "Xem chỉ số chất lượng AI",
+          "screenId": "SCR-21",
+          "hint": "Đối chiếu tỷ lệ chính xác theo từng bộ dữ liệu."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "F6: Chuyển chế độ SHADOW → ALERT_LOW (Xác nhận 2 bước + Duyệt hai người)",
+      "batch": "D2",
+      "description": "Thao tác loại D yêu cầu xác nhận hai bước và người thứ hai duyệt.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Đề xuất chuyển SHADOW → ALERT_LOW",
+          "screenId": "SCR-23",
+          "hint": "Chọn tín hiệu và hoàn tất xác nhận hai bước."
+        },
+        {
+          "stepNumber": 2,
+          "label": "Người thứ hai duyệt tại hộp việc",
+          "screenId": "SCR-26",
+          "hint": "Phê duyệt thao tác loại D để kích hoạt chế độ mới."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "F7: Yêu cầu tải clip → Duyệt hai người → Tải có hình mờ",
+      "batch": "D2",
+      "description": "Bảo vệ dữ liệu bằng chứng theo nguyên tắc duyệt hai người và hình mờ động.",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Tạo yêu cầu tải clip (Loại D)",
+          "screenId": "SCR-34",
+          "hint": "Nhập lý do tải bằng chứng và gửi yêu cầu."
+        },
+        {
+          "stepNumber": 2,
+          "label": "Người thứ hai duyệt yêu cầu",
+          "screenId": "SCR-26",
+          "hint": "Duyệt yêu cầu tải clip tại Hộp việc cần duyệt."
+        },
+        {
+          "stepNumber": 3,
+          "label": "Tải clip có hình mờ động",
+          "screenId": "SCR-34",
+          "hint": "Kiểm tra hình mờ tên người tải và thời gian rồi tải xuống."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "title": "F8: Diễn tập → Tạo, chạy và báo cáo thời gian từng bước",
+      "batch": "D1",
+      "description": "Kiểm tra quy trình ứng phó định kỳ (GĐ0 / thử nghiệm).",
+      "steps": [
+        {
+          "stepNumber": 1,
+          "label": "Tạo & chạy kịch bản diễn tập",
+          "screenId": "SCR-30",
+          "hint": "Khởi tạo diễn tập, đánh dấu hoàn thành từng bước và xem báo cáo thời gian."
+        }
+      ]
+    }
+  ]
+}

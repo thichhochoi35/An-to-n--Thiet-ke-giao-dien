@@ -1,0 +1,29 @@
+{
+  "data": {
+    "user": {
+      "id": "usr-04",
+      "display_name": "Phạm Văn Hùng",
+      "username": "hung.pv.bv",
+      "role": "R4",
+      "role_title": "Người trực hiện trường",
+      "active": true,
+      "last_login_at": "2026-12-02T06:55:00+07:00",
+      "sessions_count": 2,
+      "is_mock": true
+    },
+    "permissions": [
+      "SCR-02",
+      "SCR-03",
+      "SCR-04",
+      "SCR-05",
+      "SCR-06",
+      "SCR-07",
+      "SCR-08",
+      "SCR-09",
+      "SCR-10"
+    ],
+    "is_mock": true
+  },
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

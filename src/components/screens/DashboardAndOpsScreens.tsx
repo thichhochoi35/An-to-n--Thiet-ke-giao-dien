@@ -429,6 +429,9 @@ export const Screen04AlertVerify: React.FC<{ctx: AppShellContext}> = ({ctx}) => 
             <div className="text-xs font-mono text-slate-500 pt-1">
               Tín hiệu: {alert.signal_type} · Chế độ: {alert.signal_mode} · Độ tin cậy: {alert.confidence_band}
             </div>
+            <div className="text-xs font-mono text-slate-500">
+              Bằng chứng: {alert.evidence_id} (EVD-01) · Siêu dữ liệu & SHA-256 (EVD-02): sha256:9f86d08188...e0a1 (Khớp toàn vẹn)
+            </div>
           </div>
         </div>
       </div>

@@ -3,15 +3,20 @@ import {Check, Cpu, Database, FileCheck2, ShieldAlert, Sliders, X} from 'lucide-
 import {DualApprovalHint, FeatureActionButton} from '../CommonPrimitives';
 import {AppShellContext} from './ScreenContext';
 import {makeIdempotencyKey} from '../../api/client';
+import {REGISTRY_CATALOG} from '../../data/registry';
 import {SignalMode, SignalType} from '../../types/contract';
 import {formatVnDateTime, getSignalModeLabel} from '../../utils/format';
 
 export const Screen23ModelsAndSignals: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
-  const fMode = ctx.getFeature('AI-07');
+  const fLow = ctx.getFeature('AI-06');
+  const fFull = ctx.getFeature('AI-07');
+  const fDowngrade = ctx.getFeature('AI-08');
   const [selectedSignal, setSelectedSignal] = useState<SignalType>('VID-05');
   const [targetMode, setTargetMode] = useState<SignalMode>('ALERT_LOW');
   const [reason, setReason] = useState('Đạt ngưỡng đánh giá chất lượng GĐ0, đề xuất chuyển sang ALERT_LOW (Luồng F6).');
   const [stepTwoConfirm, setStepTwoConfirm] = useState(false);
+
+  const activeFeature = targetMode === 'ALERT_FULL' ? fFull : targetMode === 'ALERT_LOW' ? fLow : fDowngrade;
 
   const handleSubmitModeRequest = async () => {
     await ctx.apiClient.requestSignalModeChange(
@@ -31,27 +36,27 @@ export const Screen23ModelsAndSignals: React.FC<{ctx: AppShellContext}> = ({ctx}
       {/* AI Hardware & Queue Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs text-slate-500">Tải cụm suy luận AI (AI-03)</div>
+          <div className="text-xs text-slate-500">Trạng thái AI Worker (AI-03)</div>
           <div className="text-xl font-bold font-mono mt-1 tabular-nums">GPU 74% · Hàng đợi 4 khung</div>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs text-slate-500">Tổng số loại tín hiệu (AI-04)</div>
+          <div className="text-xs text-slate-500">Bật tắt loại tín hiệu (AI-04 · AI-01..02)</div>
           <div className="text-xl font-bold font-mono mt-1 tabular-nums">16 (9 Video · 7 Audio)</div>
         </div>
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs text-slate-500">Cảnh báo quá tải AI (AI-06)</div>
+          <div className="text-xs text-slate-500">Chế độ hiện hành & Hạ cấp (DASH-09, AI-08)</div>
           <div className="text-sm font-semibold text-amber-700 dark:text-amber-400 mt-1">
-            Node #2 đang giảm tần suất luồng SHADOW để ưu tiên ALERT_FULL
+            Node #2 đề xuất hạ tần suất luồng SHADOW để ưu tiên ALERT_FULL
           </div>
         </div>
       </div>
 
-      {/* Dedicated 2-step Signal Mode Switcher (Hồ sơ 01 §5.12 & Flow F6) */}
+      {/* Dedicated 2-step Signal Mode Switcher (AI-04..08 & Flow F6) */}
       <section className="rounded-xl border border-blue-300 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-bold flex items-center gap-2">
             <Cpu className="w-5 h-5 text-blue-600" aria-hidden="true" />
-            Chuyển chế độ tín hiệu (Xác nhận hai bước — AI-07)
+            Chuyển chế độ tín hiệu: SHADOW / ALERT_LOW (AI-06) / ALERT_FULL (AI-07)
           </h2>
           <DualApprovalHint />
         </div>
@@ -78,10 +83,10 @@ export const Screen23ModelsAndSignals: React.FC<{ctx: AppShellContext}> = ({ctx}
               onChange={(e) => setTargetMode(e.target.value as SignalMode)}
               className="w-full min-h-[44px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
             >
-              <option value="OFF">OFF · Tắt</option>
-              <option value="SHADOW">SHADOW · Thử nghiệm ngầm</option>
-              <option value="ALERT_LOW">ALERT_LOW · Cảnh báo ngưỡng thấp</option>
-              <option value="ALERT_FULL">ALERT_FULL · Cảnh báo đầy đủ</option>
+              <option value="OFF">OFF · Tắt (AI-04)</option>
+              <option value="SHADOW">SHADOW · Thử nghiệm ngầm (AI-05)</option>
+              <option value="ALERT_LOW">ALERT_LOW · Cảnh báo ngưỡng thấp (AI-06)</option>
+              <option value="ALERT_FULL">ALERT_FULL · Cảnh báo đầy đủ (AI-07)</option>
             </select>
           </div>
           <div>
@@ -96,7 +101,7 @@ export const Screen23ModelsAndSignals: React.FC<{ctx: AppShellContext}> = ({ctx}
         </div>
 
         {!stepTwoConfirm ? (
-          <FeatureActionButton feature={fMode} onClick={() => setStepTwoConfirm(true)}>
+          <FeatureActionButton feature={activeFeature} onClick={() => setStepTwoConfirm(true)}>
             Bước 1/2: Xem trước tác động chuyển chế độ
           </FeatureActionButton>
         ) : (
@@ -105,7 +110,7 @@ export const Screen23ModelsAndSignals: React.FC<{ctx: AppShellContext}> = ({ctx}
               Bước 2/2 Xác nhận gửi duyệt hai người: Chuyển <span className="font-mono">{selectedSignal}</span> sang <span className="font-mono">{targetMode}</span>?
             </div>
             <div className="flex flex-wrap gap-2">
-              <FeatureActionButton feature={fMode} onClick={() => void handleSubmitModeRequest()}>
+              <FeatureActionButton feature={activeFeature} onClick={() => void handleSubmitModeRequest()}>
                 Xác nhận gửi yêu cầu (cần người thứ hai duyệt)
               </FeatureActionButton>
               <button
@@ -126,8 +131,8 @@ export const Screen23ModelsAndSignals: React.FC<{ctx: AppShellContext}> = ({ctx}
           <thead className="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800">
             <tr>
               <th className="py-3 px-4">Mã tín hiệu</th>
-              <th className="py-3 px-4">Mô tả</th>
-              <th className="py-3 px-4">Mô hình</th>
+              <th className="py-3 px-4">Mô tả (Nhóm 11 Sổ đăng ký)</th>
+              <th className="py-3 px-4">Mô hình (AI-01/02)</th>
               <th className="py-3 px-4">Ngưỡng KĐ</th>
               <th className="py-3 px-4">Chế độ hiện tại</th>
             </tr>
@@ -155,50 +160,94 @@ export const Screen23ModelsAndSignals: React.FC<{ctx: AppShellContext}> = ({ctx}
 };
 
 export const Screen24RulesAndThresholds: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
-  const fRule = ctx.getFeature('RULE-04');
+  const fThreshold = ctx.getFeature('RULE-03');
+  const fWindow = ctx.getFeature('RULE-04');
+  const fReplay = ctx.getFeature('RULE-06');
+  const fContext = ctx.getFeature('RULE-07');
+  const riskRules = REGISTRY_CATALOG.filter((r) => r.group === '12. Quy tắc Risk Engine');
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-bold flex items-center gap-2">
             <Sliders className="w-5 h-5 text-blue-600" aria-hidden="true" />
-            Quy tắc Risk Engine & Ngưỡng khởi điểm KĐ (RULE-01..07)
+            Quy tắc Risk Engine (R-01..R-15) & Cấu hình ngưỡng KĐ (RULE-01..07)
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Theo Hồ sơ 00 §1: Giá trị ghi “KĐ” là ngưỡng khởi điểm, thay đổi ngưỡng là thao tác loại D và cần ghi Sổ thay đổi.
+            Theo Hồ sơ 00 §1: Giá trị ghi “KĐ” là ngưỡng khởi điểm; thay đổi ngưỡng (RULE-03) hoặc cửa sổ thời gian (RULE-04) là thao tác loại D.
           </p>
         </div>
         <DualApprovalHint />
       </div>
 
+      {/* RULE-01..07 Controls */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-mono font-bold text-slate-500">RULE-02 & RULE-05</div>
+            <div className="text-sm font-semibold">Phiên bản v1.0 · Chống lặp cooldown 60s</div>
+          </div>
+          <FeatureActionButton
+            feature={fWindow}
+            variant="secondary"
+            onClick={() => ctx.pushToast('Đã gửi đề xuất sửa cửa sổ thời gian (RULE-04) tới SCR-26.')}
+          >
+            Sửa cửa sổ (Loại D)
+          </FeatureActionButton>
+        </div>
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-mono font-bold text-slate-500">RULE-06 (MVP)</div>
+            <div className="text-sm font-semibold">Kiểm tra quy tắc bằng Replay</div>
+          </div>
+          <FeatureActionButton
+            feature={fReplay}
+            variant="secondary"
+            onClick={() => ctx.pushToast('Đã chạy kiểm tra quy tắc trên tập Replay mẫu (RULE-06).')}
+          >
+            Chạy Replay quy tắc
+          </FeatureActionButton>
+        </div>
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-mono font-bold text-slate-500">RULE-07 & R-15 (P1)</div>
+            <div className="text-sm font-semibold">Ngữ cảnh giờ học & khu vực</div>
+          </div>
+          <FeatureActionButton
+            feature={fContext}
+            variant="secondary"
+            onClick={() => ctx.pushToast('Đã mở cấu hình ngữ cảnh giờ học (RULE-07).')}
+          >
+            Cấu hình ngữ cảnh
+          </FeatureActionButton>
+        </div>
+      </div>
+
+      {/* 15 Risk Engine Rules R-01..R-15 */}
       <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 dark:bg-slate-950 text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800">
             <tr>
               <th className="py-3 px-4">Mã quy tắc</th>
-              <th className="py-3 px-4">Điều kiện kết hợp</th>
-              <th className="py-3 px-4">Mức cảnh báo</th>
-              <th className="py-3 px-4">Ngưỡng KĐ</th>
-              <th className="py-3 px-4 text-right">Thao tác loại D</th>
+              <th className="py-3 px-4">Tên quy tắc Risk Engine (Nhóm 12 Sổ đăng ký)</th>
+              <th className="py-3 px-4">Giai đoạn</th>
+              <th className="py-3 px-4">Màn hình</th>
+              <th className="py-3 px-4 text-right">Ngưỡng KĐ (RULE-03)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-            {[
-              {id: 'RUL-01', cond: 'VID-01 + độ tin cậy ≥ 0.78 trong 4s', lvl: 'Mức 1', kd: 'KĐ = 0.78'},
-              {id: 'RUL-02', cond: 'AUD-02 kéo dài ≥ 5s tại khu vực cầu thang', lvl: 'Mức 2', kd: 'KĐ = 0.79'},
-              {id: 'RUL-03', cond: 'VID-04 vượt hàng rào ROI giờ học', lvl: 'Mức 3', kd: 'KĐ = 0.75'},
-              {id: 'RUL-04', cond: 'VID-07 nán lại quá 180s cổng phụ', lvl: 'Mức 4', kd: 'KĐ = 0.68'},
-            ].map((r) => (
-              <tr key={r.id}>
-                <td className="py-3 px-4 font-mono text-xs font-bold">{r.id}</td>
-                <td className="py-3 px-4">{r.cond}</td>
-                <td className="py-3 px-4 font-semibold">{r.lvl}</td>
-                <td className="py-3 px-4 font-mono text-xs">{r.kd}</td>
-                <td className="py-3 px-4 text-right">
+            {riskRules.map((r) => (
+              <tr key={r.code}>
+                <td className="py-2.5 px-4 font-mono text-xs font-bold">{r.code}</td>
+                <td className="py-2.5 px-4 text-sm">{r.name}</td>
+                <td className="py-2.5 px-4 font-mono text-xs">{r.phase}</td>
+                <td className="py-2.5 px-4 font-mono text-xs text-slate-500">{r.screens.join(', ')}</td>
+                <td className="py-2.5 px-4 text-right">
                   <FeatureActionButton
-                    feature={fRule}
+                    feature={fThreshold}
                     variant="secondary"
-                    onClick={() => ctx.pushToast(`Đã gửi đề xuất sửa ngưỡng ${r.id} tới Hộp duyệt hai người.`)}
+                    onClick={() => ctx.pushToast(`Đã gửi đề xuất sửa ngưỡng ${r.code} (cần người thứ hai duyệt).`)}
                   >
                     Đề xuất đổi ngưỡng
                   </FeatureActionButton>
@@ -215,15 +264,20 @@ export const Screen24RulesAndThresholds: React.FC<{ctx: AppShellContext}> = ({ct
 export const Screen25Keywords: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
   const fKw = ctx.getFeature('AI-09');
   const [keywords, setKeywords] = useState([
-    {code: 'KW-01', label: 'Từ khóa cầu cứu khẩn cấp nhóm 1 (P2)', mode: 'OFF'},
-    {code: 'KW-02', label: 'Từ khóa báo động va chạm / ngã (P2)', mode: 'OFF'},
+    {code: 'AUD-06', label: 'Từ khóa nhóm A: kêu cứu (thử nghiệm, chỉ SHADOW)', mode: 'SHADOW'},
+    {code: 'AUD-07', label: 'Từ khóa nhóm B: đe dọa nghiêm trọng (thử nghiệm, chỉ SHADOW)', mode: 'SHADOW'},
   ]);
   const [newKw, setNewKw] = useState('');
 
   return (
     <div className="max-w-3xl rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold">Danh mục từ khóa âm thanh (AI-09 · Đợt P2)</h2>
+        <div>
+          <h2 className="text-lg font-bold">Danh mục từ khóa (AI-09, AUD-06, AUD-07)</h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Giai đoạn GĐ0: Chỉ chạy thử nghiệm ở chế độ SHADOW (chưa phát cảnh báo thật).
+          </p>
+        </div>
         <DualApprovalHint />
       </div>
       <div className="flex gap-2">
@@ -238,7 +292,7 @@ export const Screen25Keywords: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
           feature={fKw}
           onClick={() => {
             if (!newKw.trim()) return;
-            setKeywords((prev) => [...prev, {code: `KW-0${prev.length + 1}`, label: newKw.trim(), mode: 'OFF'}]);
+            setKeywords((prev) => [...prev, {code: `KW-0${prev.length + 1}`, label: newKw.trim(), mode: 'SHADOW'}]);
             setNewKw('');
             ctx.pushToast('Đã gửi đề xuất bổ sung từ khóa (cần người thứ hai duyệt).');
           }}
@@ -250,7 +304,7 @@ export const Screen25Keywords: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
         {keywords.map((k) => (
           <div key={k.code} className="py-3 flex items-center justify-between text-sm">
             <span><strong className="font-mono mr-2">{k.code}</strong>{k.label}</span>
-            <span className="font-mono text-xs text-slate-500">{k.mode}</span>
+            <span className="font-mono text-xs text-amber-700 dark:text-amber-300">{k.mode}</span>
           </div>
         ))}
       </div>

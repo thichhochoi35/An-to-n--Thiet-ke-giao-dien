@@ -1,0 +1,73 @@
+{
+  "data": [
+    {
+      "id": "zone-01",
+      "name": "Khu vực Cổng chính",
+      "area_type": "Lối ra vào",
+      "zone_state": "MONITORED",
+      "camera_ids": [
+        "cam-01",
+        "cam-02"
+      ],
+      "roi_polygon_count": 3,
+      "privacy_mask_count": 2,
+      "updated_at": "2026-12-02T08:10:00+07:00",
+      "is_mock": true
+    },
+    {
+      "id": "zone-02",
+      "name": "Hành lang Dãy A (Tầng 2)",
+      "area_type": "Hành lang học tập",
+      "zone_state": "DEGRADED",
+      "camera_ids": [
+        "cam-03",
+        "cam-04"
+      ],
+      "roi_polygon_count": 2,
+      "privacy_mask_count": 1,
+      "updated_at": "2026-12-02T08:25:12+07:00",
+      "is_mock": true
+    },
+    {
+      "id": "zone-03",
+      "name": "Sân sau & Nhà xe học sinh",
+      "area_type": "Khu vực ngoại vi",
+      "zone_state": "MONITORED",
+      "camera_ids": [
+        "cam-05"
+      ],
+      "roi_polygon_count": 2,
+      "privacy_mask_count": 3,
+      "updated_at": "2026-12-02T08:05:30+07:00",
+      "is_mock": true
+    },
+    {
+      "id": "zone-04",
+      "name": "Khu vực Cầu thang Dãy B",
+      "area_type": "Cầu thang bộ",
+      "zone_state": "PARTIAL",
+      "camera_ids": [
+        "cam-06"
+      ],
+      "roi_polygon_count": 1,
+      "privacy_mask_count": 1,
+      "updated_at": "2026-12-02T08:12:44+07:00",
+      "is_mock": true
+    },
+    {
+      "id": "zone-05",
+      "name": "Khu vực Phòng thí nghiệm",
+      "area_type": "Phòng chức năng",
+      "zone_state": "MAINTENANCE",
+      "camera_ids": [
+        "cam-07"
+      ],
+      "roi_polygon_count": 1,
+      "privacy_mask_count": 1,
+      "updated_at": "2026-12-02T07:40:00+07:00",
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

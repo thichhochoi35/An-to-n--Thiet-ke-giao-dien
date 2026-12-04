@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="730" viewBox="0 0 1440 730">
+  <rect width="1440" height="730" fill="#f8fafc" />
+  <rect width="1440" height="96" fill="#0f172a" />
+  <text x="40" y="44" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700">DES-06 · Bản đồ 8 Luồng Prototype Tương tác (F1 đến F8)</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="sans-serif" font-size="14">Chuỗi liên kết màn hình chạy trọn bằng dữ liệu mẫu OpenAPI (MockClient) trong UI Shell</text>
+  
+    <g transform="translate(40, 120)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F1 (D2)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F1: Cảnh báo Mức 1 → Tiếp nhận 1 chạm → Xác minh CONFIRMED → V</text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Luồng xử lý cảnh báo khẩn cấp dành cho người trực R4 và quản lý R5.</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-05  -&gt;  2.SCR-04  -&gt;  3.SCR-08</text>
+    </g>
+
+    <g transform="translate(730, 120)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F2 (D2)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F2: Cảnh báo quá hạn → Leo thang từng bước → ESCALATION_EXHAUS</text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Kiểm thử cơ chế leo thang S0→S4 khi quá hạn tiếp nhận.</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-03  -&gt;  2.SCR-05  -&gt;  3.SCR-04</text>
+    </g>
+
+    <g transform="translate(40, 265)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F3 (D2)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F3: Nhận ca → Kiểm tra sẵn sàng → Gửi thử Web Push → Bàn giao </text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Chu trình đầu ca và cuối ca của người trực R4.</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-06  -&gt;  2.SCR-37  -&gt;  3.SCR-10</text>
+    </g>
+
+    <g transform="translate(730, 265)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F4 (D1)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F4: Camera mất kết nối → Khu vực suy giảm → Sự cố kỹ thuật → K</text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Giám sát sự cố kỹ thuật tách biệt khỏi cảnh báo khẩn cấp (GĐ0).</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-12  -&gt;  2.SCR-15  -&gt;  3.SCR-29</text>
+    </g>
+
+    <g transform="translate(40, 410)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F5 (D1)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F5: Gán nhãn sự kiện SHADOW → Báo AI bỏ sót → Xem chỉ số chất </text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Luồng đánh giá và kiểm soát chất lượng AI cho vai trò R3.</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-19  -&gt;  2.SCR-20  -&gt;  3.SCR-21</text>
+    </g>
+
+    <g transform="translate(730, 410)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F6 (D2)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F6: Chuyển chế độ SHADOW → ALERT_LOW (Xác nhận 2 bước + Duyệt </text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Thao tác loại D yêu cầu xác nhận hai bước và người thứ hai duyệt.</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-23  -&gt;  2.SCR-26</text>
+    </g>
+
+    <g transform="translate(40, 555)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F7 (D2)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F7: Yêu cầu tải clip → Duyệt hai người → Tải có hình mờ</text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Bảo vệ dữ liệu bằng chứng theo nguyên tắc duyệt hai người và hình mờ động.</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-34  -&gt;  2.SCR-26  -&gt;  3.SCR-34</text>
+    </g>
+
+    <g transform="translate(730, 555)">
+      <rect width="660" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="84" height="28" x="16" y="16" rx="6" fill="#1d4ed8" />
+      <text x="58" y="35" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700">F8 (D1)</text>
+      <text x="112" y="35" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">F8: Diễn tập → Tạo, chạy và báo cáo thời gian từng bước</text>
+      <text x="16" y="68" fill="#475569" font-family="sans-serif" font-size="12">Kiểm tra quy trình ứng phó định kỳ (GĐ0 / thử nghiệm).</text>
+      <rect x="16" y="84" width="628" height="28" rx="6" fill="#f1f5f9" />
+      <text x="26" y="102" fill="#1e40af" font-family="monospace" font-size="12" font-weight="700">1.SCR-30</text>
+    </g>
+</svg>

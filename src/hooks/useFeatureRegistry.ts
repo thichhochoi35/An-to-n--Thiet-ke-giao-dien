@@ -12,12 +12,13 @@ export type RegistryPresetId =
 
 export function buildPresetFeatureDoc(preset: RegistryPresetId): FeatureStatusDocument {
   const base = structuredClone(DEFAULT_FEATURE_STATUS_DOC);
-  const nowDate = '2026-12-02';
+  const nowDate = '2026-12-03';
   if (preset === 'DEFAULT_DEVELOPING') {
     return base;
   }
   if (preset === 'GD0_TEST') {
-    base.build = 'rel-20261202-gd0';
+    base.build = 'rel-20261203-gd0';
+    base.generated_at = new Date().toISOString();
     base.features = base.features.map((f) =>
       f.phase === 'GĐ0'
         ? {...f, status: 'READY_FOR_TEST', since: nowDate, note: 'Đã bàn giao GĐ0 — chờ Kiểm thử'}
@@ -26,7 +27,8 @@ export function buildPresetFeatureDoc(preset: RegistryPresetId): FeatureStatusDo
     return base;
   }
   if (preset === 'ALL_LIVE_DEMO') {
-    base.build = 'rel-20261202-demo-live';
+    base.build = 'rel-20261203-demo-live';
+    base.generated_at = new Date().toISOString();
     base.features = base.features.map((f) => ({
       ...f,
       status: 'LIVE',
@@ -36,15 +38,16 @@ export function buildPresetFeatureDoc(preset: RegistryPresetId): FeatureStatusDo
     return base;
   }
   // MIXED_5_STATES: showcases all 5 states simultaneously without editing code
-  base.build = 'rel-20261202-mixed';
+  base.build = 'rel-20261203-mixed';
+  base.generated_at = new Date().toISOString();
   const statuses: FeatureStatus[] = ['DEVELOPING', 'READY_FOR_TEST', 'ACCEPTED', 'LIVE', 'LOCKED'];
   base.features = base.features.map((f, idx) => {
     const st = statuses[idx % statuses.length];
     return {
       ...f,
       status: st,
-      since: nowDate,
-      note: st === 'LOCKED' ? 'Tạm khóa kiểm tra lỗi S1 giả lập' : `Trạng thái ${st} từ JSON`,
+      since: st === 'DEVELOPING' ? null : nowDate,
+      note: st === 'LOCKED' ? 'Tạm khóa kiểm tra lỗi S1 giả lập' : st === 'DEVELOPING' ? '' : `Trạng thái ${st} từ JSON`,
     };
   });
   return base;
@@ -111,8 +114,8 @@ export function useFeatureRegistry() {
         group: seed.group,
         phase: seed.phase,
         status: 'DEVELOPING',
-        since: '2026-12-02',
-        note: 'Mặc định Đang phát triển',
+        since: null,
+        note: '',
       });
     }
     for (const entry of doc.features) {
@@ -130,8 +133,8 @@ export function useFeatureRegistry() {
           group: code.split('-')[0] || 'OTHER',
           phase: 'GĐ0',
           status: 'DEVELOPING',
-          since: '2026-12-02',
-          note: 'Không rõ trạng thái — coi là Đang phát triển',
+          since: null,
+          note: '',
         }
       );
     },

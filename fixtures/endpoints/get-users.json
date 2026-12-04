@@ -1,0 +1,83 @@
+{
+  "data": [
+    {
+      "id": "usr-01",
+      "display_name": "Nguyễn Minh Tuấn",
+      "username": "tuan.nm.kt",
+      "role": "R1",
+      "role_title": "Quản trị kỹ thuật",
+      "active": true,
+      "last_login_at": "2026-12-02T07:45:10+07:00",
+      "sessions_count": 1,
+      "is_mock": true
+    },
+    {
+      "id": "usr-02",
+      "display_name": "Trần Thu Hà",
+      "username": "ha.tt.dp",
+      "role": "R2",
+      "role_title": "Điều phối vận hành",
+      "active": true,
+      "last_login_at": "2026-12-02T07:50:22+07:00",
+      "sessions_count": 1,
+      "is_mock": true
+    },
+    {
+      "id": "usr-03",
+      "display_name": "Lê Hoàng Nam",
+      "username": "nam.lh.qa",
+      "role": "R3",
+      "role_title": "Gán nhãn & Đánh giá AI",
+      "active": true,
+      "last_login_at": "2026-12-02T08:02:05+07:00",
+      "sessions_count": 1,
+      "is_mock": true
+    },
+    {
+      "id": "usr-04",
+      "display_name": "Phạm Văn Hùng",
+      "username": "hung.pv.bv",
+      "role": "R4",
+      "role_title": "Người trực hiện trường",
+      "active": true,
+      "last_login_at": "2026-12-02T06:55:00+07:00",
+      "sessions_count": 2,
+      "is_mock": true
+    },
+    {
+      "id": "usr-05",
+      "display_name": "Vũ Thị Mai Lan",
+      "username": "lan.vtm.ql",
+      "role": "R5",
+      "role_title": "Quản lý nhà trường",
+      "active": true,
+      "last_login_at": "2026-12-02T07:30:18+07:00",
+      "sessions_count": 1,
+      "is_mock": true
+    },
+    {
+      "id": "usr-06",
+      "display_name": "Đỗ Quang Khải",
+      "username": "khai.dq.bgh",
+      "role": "R6",
+      "role_title": "Lãnh đạo / Giám sát",
+      "active": true,
+      "last_login_at": "2026-12-02T08:15:40+07:00",
+      "sessions_count": 1,
+      "is_mock": true
+    },
+    {
+      "id": "usr-07",
+      "display_name": "Ngô Thanh Bình",
+      "username": "binh.nt.kt",
+      "role": "R7",
+      "role_title": "Kiểm toán / Thanh tra",
+      "active": true,
+      "last_login_at": "2026-12-02T08:20:11+07:00",
+      "sessions_count": 1,
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

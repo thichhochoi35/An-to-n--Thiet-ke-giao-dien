@@ -7,10 +7,12 @@ import {playAlertTone} from '../../utils/format';
 
 export const Screen01Auth: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
   const [username, setUsername] = useState('hung.pv.bv');
+  const [mfaCode, setMfaCode] = useState('482910');
+  const [mfaEnabled, setMfaEnabled] = useState(false);
   const [sessionExpiredSim, setSessionExpiredSim] = useState(false);
   const fLogin = ctx.getFeature('USER-04');
   const fRevoke = ctx.getFeature('USER-05');
-  const fTimeout = ctx.getFeature('USER-06');
+  const fMfa = ctx.getFeature('USER-06');
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -18,7 +20,7 @@ export const Screen01Auth: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <KeyRound className="w-5 h-5 text-blue-600" aria-hidden="true" />
-            Đăng nhập phiên (Cookie httpOnly)
+            Đăng nhập phiên & Đổi mật khẩu (USER-04)
           </h2>
           <span className="text-xs font-mono text-slate-500">USER-04</span>
         </div>
@@ -56,21 +58,21 @@ export const Screen01Auth: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
               ctx.navigateScreen(ROLE_METADATA[ctx.role].defaultScreen);
             }}
           >
-            Đăng nhập hệ thống
+            Đăng nhập / Đổi mật khẩu (USER-04)
           </FeatureActionButton>
         </div>
       </section>
 
       <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
         <div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">Đổi mật khẩu & Quản lý phiên</h3>
-          <p className="text-xs text-slate-500 mt-0.5">Mã chức năng: USER-04, USER-05, USER-06</p>
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">Quản lý phiên & Xác thực đa yếu tố (MFA)</h3>
+          <p className="text-xs text-slate-500 mt-0.5">Mã chức năng theo Sổ đăng ký: USER-04, USER-05 (MVP), USER-06 (P1)</p>
         </div>
 
-        <div className="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-4">
-          <div className="flex items-center justify-between gap-2">
+        <div className="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-sm font-semibold">Thu hồi mọi phiên đăng nhập khác</div>
+              <div className="text-sm font-semibold">Thu hồi phiên (USER-05)</div>
               <div className="text-xs text-slate-500">POST /api/v1/users/&#123;id&#125;/sessions/revoke</div>
             </div>
             <FeatureActionButton
@@ -83,18 +85,50 @@ export const Screen01Auth: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
             </FeatureActionButton>
           </div>
 
+          <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-semibold">Xác thực đa yếu tố MFA (USER-06 · Giai đoạn P1)</div>
+                <div className="text-xs text-slate-500">
+                  Trạng thái: {mfaEnabled ? 'Đã bật MFA cho tài khoản mẫu' : 'Chưa kích hoạt'}
+                </div>
+              </div>
+              <FeatureActionButton
+                feature={fMfa}
+                variant="secondary"
+                onClick={() => {
+                  setMfaEnabled((v) => !v);
+                  ctx.pushToast(!mfaEnabled ? 'Đã kích hoạt xác thực MFA mẫu.' : 'Đã tắt MFA mẫu.');
+                }}
+              >
+                {mfaEnabled ? 'Tắt MFA' : 'Bật & Xác minh MFA'}
+              </FeatureActionButton>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                aria-label="Mã OTP 6 chữ số MFA"
+                value={mfaCode}
+                onChange={(e) => setMfaCode(e.target.value)}
+                maxLength={6}
+                className="w-36 min-h-[40px] px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-sm tracking-widest"
+              />
+              <span className="text-xs text-slate-500">Mã OTP mẫu (6 chữ số) cho cấu hình MFA</span>
+            </div>
+          </div>
+
           <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
             <div>
-              <div className="text-sm font-semibold">Trạng thái hết phiên (Session Timeout)</div>
-              <div className="text-xs text-slate-500">Khóa màn hình sau thời gian không tương tác</div>
+              <div className="text-sm font-semibold">Hết phiên tự động (Session Timeout)</div>
+              <div className="text-xs text-slate-500">Khóa màn hình khi hết thời hạn phiên cookie</div>
             </div>
-            <FeatureActionButton
-              feature={fTimeout}
-              variant="secondary"
+            <button
+              type="button"
               onClick={() => setSessionExpiredSim((v) => !v)}
+              className="min-h-[44px] px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold"
             >
               {sessionExpiredSim ? 'Khôi phục phiên' : 'Mô phỏng hết phiên'}
-            </FeatureActionButton>
+            </button>
           </div>
 
           {sessionExpiredSim && (
@@ -192,12 +226,14 @@ export const Screen36ErrorPages: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
 
 export const Screen37DeviceAndNotif: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
   const fPush = ctx.getFeature('NOT-01');
-  const fIos = ctx.getFeature('NOT-03');
-  const fTest = ctx.getFeature('NOT-08');
+  const fSecondChannel = ctx.getFeature('NOT-03');
+  const fEmailExtra = ctx.getFeature('NOT-08');
   const [permissionState, setPermissionState] = useState<string>(
     typeof Notification !== 'undefined' ? Notification.permission : 'default'
   );
   const [pushSubscribed, setPushSubscribed] = useState(false);
+  const [secondChannelEnabled, setSecondChannelEnabled] = useState(false);
+  const [emailEnabled, setEmailEnabled] = useState(false);
   const [lastPushResult, setLastPushResult] = useState<string | null>(null);
 
   const handleRequestPush = async () => {
@@ -227,14 +263,16 @@ export const Screen37DeviceAndNotif: React.FC<{ctx: AppShellContext}> = ({ctx}) 
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold flex items-center gap-2">
             <Bell className="w-5 h-5 text-blue-600" aria-hidden="true" />
-            Đăng ký & Gửi thử Web Push (VAPID)
+            Web Push & Kênh thông báo (NOT-01, NOT-03, NOT-08)
           </h2>
           <PWAInstallButton />
         </div>
 
         <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 text-xs space-y-1 font-mono">
           <div>Quyền Notification trình duyệt: <strong>{permissionState}</strong></div>
-          <div>Trạng thái đăng ký VAPID: <strong>{pushSubscribed ? 'ĐÃ ĐĂNG KÝ' : 'CHƯA ĐĂNG KÝ'}</strong></div>
+          <div>Trạng thái Web Push VAPID (NOT-01): <strong>{pushSubscribed ? 'ĐÃ ĐĂNG KÝ' : 'CHƯA ĐĂNG KÝ'}</strong></div>
+          <div>Kênh thông báo thứ hai (NOT-03): <strong>{secondChannelEnabled ? 'ĐÃ BẬT DỰ PHÒNG' : 'CHƯA BẬT'}</strong></div>
+          <div>Email và kênh bổ sung (NOT-08 · P1): <strong>{emailEnabled ? 'ĐÃ CẤU HÌNH' : 'CHƯA CẤU HÌNH'}</strong></div>
         </div>
 
         {permissionState === 'denied' && (
@@ -245,10 +283,30 @@ export const Screen37DeviceAndNotif: React.FC<{ctx: AppShellContext}> = ({ctx}) 
 
         <div className="flex flex-wrap gap-3 pt-2">
           <FeatureActionButton feature={fPush} onClick={() => void handleRequestPush()}>
-            Đăng ký thiết bị nhận Web Push
+            Đăng ký Web Push (NOT-01)
           </FeatureActionButton>
-          <FeatureActionButton feature={fTest} variant="secondary" onClick={handleSendTestPush}>
+          <FeatureActionButton feature={fPush} variant="secondary" onClick={handleSendTestPush}>
             Gửi thử Web Push (F3)
+          </FeatureActionButton>
+          <FeatureActionButton
+            feature={fSecondChannel}
+            variant="secondary"
+            onClick={() => {
+              setSecondChannelEnabled((v) => !v);
+              ctx.pushToast('Đã cập nhật cấu hình kênh thông báo thứ hai (NOT-03).');
+            }}
+          >
+            Kênh thông báo thứ hai (NOT-03)
+          </FeatureActionButton>
+          <FeatureActionButton
+            feature={fEmailExtra}
+            variant="secondary"
+            onClick={() => {
+              setEmailEnabled((v) => !v);
+              ctx.pushToast('Đã cập nhật Email và kênh bổ sung (NOT-08).');
+            }}
+          >
+            Email & kênh bổ sung (NOT-08)
           </FeatureActionButton>
         </div>
 
@@ -265,7 +323,7 @@ export const Screen37DeviceAndNotif: React.FC<{ctx: AppShellContext}> = ({ctx}) 
             <Smartphone className="w-5 h-5 text-blue-600" aria-hidden="true" />
             Hướng dẫn iOS 16.4+ & Kiểm tra âm thanh
           </h3>
-          <span className="text-xs font-mono text-slate-500">NOT-03</span>
+          <span className="text-xs font-mono text-slate-500">DES-11 · PWA</span>
         </div>
         <ol className="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-decimal pl-5">
           <li>Trên iPhone/iPad (iOS 16.4 trở lên), mở ứng dụng bằng trình duyệt <strong>Safari</strong>.</li>
@@ -278,7 +336,7 @@ export const Screen37DeviceAndNotif: React.FC<{ctx: AppShellContext}> = ({ctx}) 
             {([1, 2, 3, 4] as const).map((lvl) => (
               <FeatureActionButton
                 key={lvl}
-                feature={fIos}
+                feature={fPush}
                 variant="secondary"
                 className="w-full"
                 onClick={() => playAlertTone(lvl, false)}

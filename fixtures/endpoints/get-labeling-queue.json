@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "lbl-01",
+      "event_id": "evt-102",
+      "signal_type": "VID-05",
+      "signal_mode": "SHADOW",
+      "zone_name": "Hành lang Dãy A (Tầng 2)",
+      "captured_at": "2026-12-02T08:28:12+07:00",
+      "status": "PENDING",
+      "is_mock": true
+    },
+    {
+      "id": "lbl-02",
+      "event_id": "evt-103",
+      "signal_type": "AUD-04",
+      "signal_mode": "SHADOW",
+      "zone_name": "Khu vực Cổng chính",
+      "captured_at": "2026-12-02T07:55:03+07:00",
+      "status": "LABELED",
+      "assigned_label": "Ngoại lệ môi trường (Đóng cổng cơ khí)",
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

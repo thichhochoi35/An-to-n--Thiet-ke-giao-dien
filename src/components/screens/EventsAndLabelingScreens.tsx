@@ -3,6 +3,7 @@ import {BarChart3, Play, PlusCircle, Tag} from 'lucide-react';
 import {FeatureActionButton, SyntheticVideoCanvas} from '../CommonPrimitives';
 import {AppShellContext} from './ScreenContext';
 import {formatVnDateTime, getSignalModeLabel} from '../../utils/format';
+import {REGISTRY_CATALOG} from '../../data/registry';
 
 export const Screen17EventList: React.FC<{ctx: AppShellContext}> = ({ctx}) => {
   const fEvt = ctx.getFeature('EVT-01');
@@ -78,48 +79,103 @@ export const Screen18EventDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) => 
   const evt = ctx.events.find((e) => e.id === ctx.selectedEventId) ?? ctx.events[0];
   if (!evt) return null;
 
+  const signalEntry = ctx.getFeature(evt.signal_type);
+  const aiSignals = REGISTRY_CATALOG.filter(
+    (item) => item.group === '11. Tín hiệu AI'
+  );
+  const riskRules = REGISTRY_CATALOG.filter(
+    (item) => item.group === '12. Quy tắc Risk Engine' && item.screens.includes('SCR-18')
+  );
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="font-mono text-xs text-slate-500">{evt.code} · {evt.event_state}</span>
-            <h2 className="text-lg font-bold">{evt.zone_name} ({evt.signal_type})</h2>
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-mono text-xs text-slate-500">{evt.code} · {evt.event_state}</span>
+              <h2 className="text-lg font-bold">
+                {evt.zone_name} ({evt.signal_type}: {signalEntry.name})
+              </h2>
+            </div>
+            <span className="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">
+              {getSignalModeLabel(evt.signal_mode)}
+            </span>
           </div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800">
-            {getSignalModeLabel(evt.signal_mode)}
-          </span>
+
+          <SyntheticVideoCanvas
+            cameraName={evt.camera_id}
+            zoneName={evt.zone_name}
+            viewerName={ctx.viewerName}
+            viewerRole={ctx.role}
+          />
+
+          <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 text-sm">
+            <strong>Giải thích Risk Engine:</strong> {evt.risk_explanation}
+          </div>
         </div>
 
-        <SyntheticVideoCanvas
-          cameraName={evt.camera_id}
-          zoneName={evt.zone_name}
-          viewerName={ctx.viewerName}
-          viewerRole={ctx.role}
-        />
-
-        <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 text-sm">
-          <strong>Giải thích Risk Engine:</strong> {evt.risk_explanation}
-        </div>
+        <aside className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <h3 className="text-base font-bold">Dòng thời gian leo thang (EVT-02, EVD-01)</h3>
+          <div className="space-y-3">
+            {evt.escalation_timeline.map((step, i) => (
+              <div key={i} className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs space-y-1">
+                <div className="flex items-center justify-between font-mono font-bold">
+                  <span>Bước {step.step} &rarr; {step.target_role}</span>
+                  <span className="text-slate-500">{formatVnDateTime(step.at, false)}</span>
+                </div>
+                <div className="text-slate-700 dark:text-slate-300">{step.outcome}</div>
+              </div>
+            ))}
+          </div>
+          <div className="text-xs font-mono text-slate-500 pt-2 border-t border-slate-200 dark:border-slate-800">
+            Clip bằng chứng (EVD-01): {evt.evidence_id} · Chi tiết & mã băm xem tại SCR-04 (EVD-02)
+          </div>
+        </aside>
       </div>
 
-      <aside className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-        <h3 className="text-base font-bold">Dòng thời gian leo thang (EVT-02, EVD-01)</h3>
-        <div className="space-y-3">
-          {evt.escalation_timeline.map((step, i) => (
-            <div key={i} className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-xs space-y-1">
-              <div className="flex items-center justify-between font-mono font-bold">
-                <span>Bước {step.step} &rarr; {step.target_role}</span>
-                <span className="text-slate-500">{formatVnDateTime(step.at, false)}</span>
+      {/* Matched AI Signals (VID-01..09, AUD-01..07) & Risk Engine Rules (R-01..14) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+          <h3 className="text-sm font-bold">Danh mục 16 tín hiệu AI liên kết sự kiện (VID-01..09, AUD-01..07)</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            {aiSignals.map((sig) => {
+              const active = sig.code === evt.signal_type;
+              return (
+                <div
+                  key={sig.code}
+                  className={`p-2 rounded-lg border ${
+                    active
+                      ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 font-semibold'
+                      : 'border-slate-200 dark:border-slate-800'
+                  }`}
+                >
+                  <span className="font-mono font-bold mr-1.5">{sig.code}</span>
+                  <span className="text-slate-700 dark:text-slate-300">{sig.name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+          <h3 className="text-sm font-bold">Quy tắc Risk Engine đánh giá sự kiện (R-01..R-14)</h3>
+          <div className="space-y-1.5 text-xs max-h-64 overflow-y-auto pr-1">
+            {riskRules.map((rule) => (
+              <div
+                key={rule.code}
+                className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+              >
+                <div>
+                  <span className="font-mono font-bold mr-2">{rule.code}</span>
+                  <span className="text-slate-700 dark:text-slate-300">{rule.name}</span>
+                </div>
+                <span className="font-mono text-[11px] text-slate-500 shrink-0">{rule.phase}</span>
               </div>
-              <div className="text-slate-700 dark:text-slate-300">{step.outcome}</div>
-            </div>
-          ))}
-        </div>
-        <div className="text-xs font-mono text-slate-500 pt-2 border-t border-slate-200 dark:border-slate-800">
-          Mã bằng chứng: {evt.evidence_id} · Toàn vẹn SHA-256 (EVD-02): Đạt kiểm tra
-        </div>
-      </aside>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

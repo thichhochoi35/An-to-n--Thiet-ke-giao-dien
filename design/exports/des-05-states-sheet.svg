@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="690" viewBox="0 0 1440 690">
+  <rect width="1440" height="690" fill="#f8fafc" />
+  <rect width="1440" height="96" fill="#0f172a" />
+  <text x="40" y="44" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700">DES-05 · Bộ 10 Trạng thái Bắt buộc cho Toàn bộ 37 Màn hình</text>
+  <text x="40" y="72" fill="#94a3b8" font-family="sans-serif" font-size="14">Áp dụng thống nhất qua ScreenBanners và Des05StateWrapper — không để màn hình trắng</text>
+  
+    <g transform="translate(40, 120)">
+      <rect width="660" height="90" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5" />
+      <text x="20" y="34" fill="#334155" font-family="sans-serif" font-size="16" font-weight="700">1. Đang tải (LOADING)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Skeleton loader + aria-busy=true, giữ nguyên thanh điều hướng</text>
+    </g>
+
+    <g transform="translate(730, 120)">
+      <rect width="660" height="90" rx="10" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5" />
+      <text x="20" y="34" fill="#0f172a" font-family="sans-serif" font-size="16" font-weight="700">2. Rỗng (EMPTY)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Nêu rõ nguyên nhân + nút hành động tiếp theo (không để trắng)</text>
+    </g>
+
+    <g transform="translate(40, 228)">
+      <rect width="660" height="90" rx="10" fill="#fee2e2" stroke="#991b1b" stroke-width="1.5" />
+      <text x="20" y="34" fill="#991b1b" font-family="sans-serif" font-size="16" font-weight="700">3. Lỗi dịch vụ (ERROR)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">HTTP status + mã trace_id + nút thử tải lại / mở SCR-28</text>
+    </g>
+
+    <g transform="translate(730, 228)">
+      <rect width="660" height="90" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5" />
+      <text x="20" y="34" fill="#9a3412" font-family="sans-serif" font-size="16" font-weight="700">4. Mất kết nối SSE (&gt;30s)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Banner cam cố định; coi mọi trạng thái trực tiếp là UNKNOWN</text>
+    </g>
+
+    <g transform="translate(40, 336)">
+      <rect width="660" height="90" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" />
+      <text x="20" y="34" fill="#92400e" font-family="sans-serif" font-size="16" font-weight="700">5. Giám sát suy giảm (DEGRADED)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Banner hổ phách + camera lỗi luôn nổi bật ở đầu danh sách</text>
+    </g>
+
+    <g transform="translate(730, 336)">
+      <rect width="660" height="90" rx="10" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.5" />
+      <text x="20" y="34" fill="#5b21b6" font-family="sans-serif" font-size="16" font-weight="700">6. Chế độ SHADOW</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Banner tím cố định: Chế độ thử nghiệm chưa gửi cảnh báo thật</text>
+    </g>
+
+    <g transform="translate(40, 444)">
+      <rect width="660" height="90" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="1.5" />
+      <text x="20" y="34" fill="#854d0e" font-family="sans-serif" font-size="16" font-weight="700">7. Đang phát triển (DEVELOPING)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Mặc định 182/182 mã; aria-disabled, DỮ LIỆU MẪU, Chưa kết nối</text>
+    </g>
+
+    <g transform="translate(730, 444)">
+      <rect width="660" height="90" rx="10" fill="#ffe4e6" stroke="#9f1239" stroke-width="1.5" />
+      <text x="20" y="34" fill="#9f1239" font-family="sans-serif" font-size="16" font-weight="700">8. Không đủ quyền (HTTP 403)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Thông báo ma trận quyền 9.2 + gợi ý vai trò phù hợp</text>
+    </g>
+
+    <g transform="translate(40, 552)">
+      <rect width="660" height="90" rx="10" fill="#fecaca" stroke="#7f1d1d" stroke-width="1.5" />
+      <text x="20" y="34" fill="#7f1d1d" font-family="sans-serif" font-size="16" font-weight="700">9. Quá hạn (OVERDUE)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Hiển thị ESCALATION_EXHAUSTED + đồng hồ quá hạn + báo động</text>
+    </g>
+
+    <g transform="translate(730, 552)">
+      <rect width="660" height="90" rx="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5" />
+      <text x="20" y="34" fill="#1e293b" font-family="sans-serif" font-size="16" font-weight="700">10. Đang bảo trì (MAINTENANCE)</text>
+      <text x="20" y="62" fill="#1e293b" font-family="sans-serif" font-size="13">Hiển thị Đang bảo trì, khóa thao tác thay đổi cấu hình</text>
+    </g>
+</svg>

@@ -189,7 +189,7 @@ export const DeliverablesPortal: React.FC<{onOpenScreen: (id: string) => void}> 
               ))}
             </div>
             <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
-              <div><strong>Phông chữ tiếng Việt đầy đủ dấu:</strong> Be Vietnam Pro (Body), Plus Jakarta Sans (Display), JetBrains Mono (Số liệu tabular-nums & dấu thời gian).</div>
+              <div><strong>Phông chữ tiếng Việt nội bộ (Zero-CDN):</strong> System UI / Segoe UI / Roboto / Noto Sans (Body &amp; Display) và Monospace hệ thống (<span className="font-mono">tabular-nums</span> cho dấu thời gian), không tải Google Fonts ngoài để tuân thủ CSP chặt.</div>
               <div><strong>Nhãn trạng thái hệ thống bắt buộc:</strong> Đang giám sát · Giám sát suy giảm · Mất khả năng giám sát · Đang bảo trì · Chưa có dữ liệu · Chưa kết nối.</div>
             </div>
           </div>
@@ -199,28 +199,46 @@ export const DeliverablesPortal: React.FC<{onOpenScreen: (id: string) => void}> 
       {tab === 'DES-09' && (
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold flex items-center gap-2">
-              <FileText className="w-5 h-5 text-blue-600" aria-hidden="true" />
-              Bảng truy vết Mã chức năng &rarr; Màn hình ({REGISTRY_CATALOG.length} mã chuẩn tài liệu + Thao tác loại D)
-            </h2>
+            <div>
+              <h2 className="text-lg font-bold flex items-center gap-2">
+                <FileText className="w-5 h-5 text-blue-600" aria-hidden="true" />
+                Bảng truy vết Mã chức năng &rarr; Màn hình ({REGISTRY_CATALOG.length}/{REGISTRY_CATALOG.length} mã · 12 nhóm)
+              </h2>
+              <p className="text-xs font-mono text-slate-500 mt-1">
+                GĐ0: 95 · MVP: 60 · P1: 27 | Mốc bàn giao: M1 (tuần 8): 97 · M2 (tuần 9–22): 58 · M4 (P1): 27
+              </p>
+            </div>
           </div>
-          <div className="overflow-x-auto max-h-[460px] overflow-y-auto">
+          <div className="overflow-x-auto max-h-[480px] overflow-y-auto">
             <table className="w-full text-xs text-left">
               <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
                 <tr>
-                  <th className="py-2.5 px-3">Mã chức năng</th>
-                  <th className="py-2.5 px-3">Mô tả thành phần</th>
+                  <th className="py-2.5 px-3">Mã</th>
+                  <th className="py-2.5 px-3">Tên chức năng</th>
+                  <th className="py-2.5 px-3">Nhóm (1–12)</th>
                   <th className="py-2.5 px-3">Giai đoạn</th>
+                  <th className="py-2.5 px-3">Mốc bàn giao</th>
+                  <th className="py-2.5 px-3">WP Lập trình</th>
                   <th className="py-2.5 px-3">Màn hình ánh xạ</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {REGISTRY_CATALOG.map((item) => (
                   <tr key={item.code}>
-                    <td className="py-2 px-3 font-mono font-bold">{item.code}</td>
-                    <td className="py-2 px-3">{item.name}</td>
-                    <td className="py-2 px-3 font-mono">{item.phase}</td>
-                    <td className="py-2 px-3 font-mono">
+                    <td className="py-2 px-3 font-mono font-bold whitespace-nowrap">{item.code}</td>
+                    <td className="py-2 px-3">
+                      {item.name}
+                      {item.typeD && (
+                        <span className="ml-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                          (Loại D)
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-2 px-3">{item.group}</td>
+                    <td className="py-2 px-3 font-mono whitespace-nowrap">{item.phase}</td>
+                    <td className="py-2 px-3 font-mono whitespace-nowrap">{item.milestone}</td>
+                    <td className="py-2 px-3 font-mono whitespace-nowrap">{item.wp_dev}</td>
+                    <td className="py-2 px-3 font-mono whitespace-nowrap">
                       {item.screens.map((scr) => (
                         <button
                           key={scr}
@@ -242,26 +260,37 @@ export const DeliverablesPortal: React.FC<{onOpenScreen: (id: string) => void}> 
 
       {tab === 'DES-10' && (
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
-          <h2 className="text-lg font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" aria-hidden="true" />
-            Báo cáo Kiểm thử Khả dụng (DES-10 · Đợt D2)
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-amber-600" aria-hidden="true" />
+              Kế hoạch &amp; Phiếu ghi Kiểm thử Khả dụng (DES-10 · Đợt D2)
+            </h2>
+            <span className="px-2.5 py-1 rounded text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 border border-amber-300 dark:border-amber-800">
+              CHỜ THỰC HIỆN VỚI 5 NGƯỜI DÙNG THẬT
+            </span>
+          </div>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            Thực hiện với 5 người dùng đại diện (2 Bảo vệ trực R4, 2 Giáo viên trực R4, 1 Quản lý nhà trường R5) trên thiết bị di động cầm 1 tay và màn hình phòng trực 3m.
+            Theo nguyên tắc kiểm thử trung thực, chưa có buổi đo người dùng thật tại trường nên hệ thống không ghi khống số liệu kết quả. Dưới đây là <strong>ngưỡng mục tiêu bắt buộc (Hồ sơ 01 §9.8)</strong> và danh sách 5 vai trò cần kiểm thử trong đợt D2:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
             <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-              <div className="text-xs text-slate-500">Tỷ lệ hoàn thành tác vụ chính</div>
-              <div className="text-2xl font-bold font-mono mt-1">95% (Mục tiêu ≥90%)</div>
+              <div className="text-xs text-slate-500">Mục tiêu hoàn thành tác vụ chính</div>
+              <div className="text-xl font-bold font-mono mt-1">Yêu cầu ≥ 90%</div>
+              <div className="text-xs text-amber-700 dark:text-amber-300 mt-1">Trạng thái: Chưa đo thực tế</div>
             </div>
             <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
               <div className="text-xs text-slate-500">Thời gian tiếp nhận trung vị</div>
-              <div className="text-2xl font-bold font-mono mt-1">3.4 giây (Mục tiêu ≤5s)</div>
+              <div className="text-xl font-bold font-mono mt-1">Yêu cầu ≤ 5 giây</div>
+              <div className="text-xs text-amber-700 dark:text-amber-300 mt-1">Trạng thái: Chưa đo thực tế</div>
             </div>
             <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-              <div className="text-xs text-slate-500">Số thao tác xác minh sau mở màn hình</div>
-              <div className="text-2xl font-bold font-mono mt-1">3 thao tác (Đạt chuẩn)</div>
+              <div className="text-xs text-slate-500">Số thao tác xác minh sau mở MH</div>
+              <div className="text-xl font-bold font-mono mt-1">Yêu cầu ≤ 3 thao tác</div>
+              <div className="text-xs text-emerald-700 dark:text-emerald-300 mt-1">UI Shell đã thiết kế đúng 3 bước</div>
             </div>
+          </div>
+          <div className="text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3">
+            <strong>Mẫu người dùng cần huy động (5 người):</strong> 2 Bảo vệ trực (R4) trên điện thoại 1 tay &amp; phòng trực 3m, 2 Giáo viên trực (R4), 1 Quản lý nhà trường (R5). Chi tiết kịch bản nằm tại <span className="font-mono">/docs/usability-report-DES10.md</span>.
           </div>
         </div>
       )}

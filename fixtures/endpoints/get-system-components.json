@@ -1,0 +1,48 @@
+{
+  "data": {
+    "components": [
+      {
+        "name": "Edge Capture Gateway",
+        "status": "UNKNOWN",
+        "latency_ms": 42,
+        "is_mock": true
+      },
+      {
+        "name": "AI Inference Cluster",
+        "status": "OVERLOADED",
+        "latency_ms": 118,
+        "is_mock": true
+      },
+      {
+        "name": "Risk Engine",
+        "status": "UNKNOWN",
+        "latency_ms": 19,
+        "is_mock": true
+      }
+    ],
+    "incidents": [
+      {
+        "id": "inc-01",
+        "code": "SCKT-20261202-01",
+        "component": "Camera CAM-HL-A2-01 & Switch PoE Tầng 2",
+        "severity": "S2",
+        "state": "OPEN",
+        "description": "Mất kết nối RTSP liên tục quá 180 giây, khu vực Hành lang Dãy A chuyển sang Giám sát suy giảm.",
+        "started_at": "2026-12-02T08:22:10+07:00",
+        "is_mock": true
+      },
+      {
+        "id": "inc-02",
+        "code": "SCKT-20261202-02",
+        "component": "AI Inference Node #2 (GPU Queue)",
+        "severity": "S2",
+        "state": "MITIGATING",
+        "description": "Hàng đợi suy luận AI vượt ngưỡng tải (89% VRAM), tự động hạ tần suất xử lý luồng SHADOW để ưu tiên ALERT_FULL.",
+        "started_at": "2026-12-02T08:30:00+07:00",
+        "is_mock": true
+      }
+    ]
+  },
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

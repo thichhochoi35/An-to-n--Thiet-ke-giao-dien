@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "id": "drl-01",
+      "code": "DRL-20261202-01",
+      "title": "Diễn tập ứng phó cảnh báo Mức 1 khu vực Sân sau",
+      "scenario": "Giả lập cảnh báo Mức 1 (VID-01), kiểm tra chuông báo phòng trực, tiếp nhận ≤ 5s và xác minh ≤ 3 thao tác.",
+      "state": "SCHEDULED",
+      "steps": [
+        {
+          "label": "Phát tín hiệu diễn tập đến thiết bị trực & phòng trực",
+          "target_seconds": 3,
+          "actual_seconds": null,
+          "completed": false
+        },
+        {
+          "label": "Người trực R4 tiếp nhận một chạm",
+          "target_seconds": 5,
+          "actual_seconds": null,
+          "completed": false
+        },
+        {
+          "label": "Mở clip bằng chứng và xác minh kết quả",
+          "target_seconds": 15,
+          "actual_seconds": null,
+          "completed": false
+        },
+        {
+          "label": "Tạo hồ sơ và điều phối kiểm tra thực địa",
+          "target_seconds": 45,
+          "actual_seconds": null,
+          "completed": false
+        }
+      ],
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

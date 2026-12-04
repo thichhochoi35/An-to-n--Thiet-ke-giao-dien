@@ -110,12 +110,12 @@ export interface FeatureEntry {
   group: string;
   phase: FeaturePhase;
   status: FeatureStatus;
-  since: string;
+  since: string | null;
   note: string;
 }
 
 export interface FeatureStatusDocument {
-  version: string;
+  version: number | string;
   generated_at: string;
   build: string;
   features: FeatureEntry[];

@@ -1,0 +1,72 @@
+{
+  "data": [
+    {
+      "id": "case-01",
+      "code": "VV-20261202-01",
+      "title": "Kiểm tra tụ tập và va chạm khu vực Sân sau",
+      "case_state": "IN_PROGRESS",
+      "alert_level": 1,
+      "zone_name": "Sân sau & Nhà xe học sinh",
+      "source": "ALERT",
+      "created_at": "2026-12-02T08:42:00+07:00",
+      "updated_at": "2026-12-02T08:44:10+07:00",
+      "assignee_role": "R4",
+      "assignee_name": "Phạm Văn Hùng",
+      "summary": "Đã điều động bảo vệ trực tiếp cận khu vực sân sau để xác minh thực địa và giải tán đám đông (không ghi danh tính).",
+      "entries": [
+        {
+          "id": "ce-1",
+          "at": "2026-12-02T08:42:00+07:00",
+          "actor_name": "Hệ thống",
+          "note": "Khởi tạo hồ sơ vụ việc từ mẫu cảnh báo Mức 1."
+        },
+        {
+          "id": "ce-2",
+          "at": "2026-12-02T08:44:10+07:00",
+          "actor_name": "Phạm Văn Hùng (R4)",
+          "note": "Đã có mặt tại hiện trường, đang ổn định trật tự khu vực."
+        }
+      ],
+      "evidence_ids": [
+        "evd-001"
+      ],
+      "version": 1,
+      "is_mock": true
+    },
+    {
+      "id": "case-02",
+      "code": "VV-20261201-09",
+      "title": "Xử lý báo động giả do phản chiếu ánh nắng tại Cổng chính",
+      "case_state": "CLOSED",
+      "alert_level": 3,
+      "zone_name": "Khu vực Cổng chính",
+      "source": "ALERT",
+      "created_at": "2026-12-01T13:10:00+07:00",
+      "updated_at": "2026-12-01T13:25:00+07:00",
+      "assignee_role": "R5",
+      "assignee_name": "Vũ Thị Mai Lan",
+      "summary": "Xác minh không có sự cố thực tế, đề xuất đội kỹ thuật kiểm tra góc nghiêng camera.",
+      "entries": [
+        {
+          "id": "ce-3",
+          "at": "2026-12-01T13:12:00+07:00",
+          "actor_name": "Trần Thu Hà (R2)",
+          "note": "Kiểm tra clip và xác nhận nhiễu ánh sáng."
+        },
+        {
+          "id": "ce-4",
+          "at": "2026-12-01T13:25:00+07:00",
+          "actor_name": "Vũ Thị Mai Lan (R5)",
+          "note": "Đóng vụ việc theo quy trình."
+        }
+      ],
+      "evidence_ids": [
+        "evd-003"
+      ],
+      "version": 2,
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

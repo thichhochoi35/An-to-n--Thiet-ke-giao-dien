@@ -1,0 +1,111 @@
+{
+  "data": [
+    {
+      "code": "R-01",
+      "name": "S3 và âm thanh hoặc từ khóa kêu cứu: Mức 1",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-02",
+      "name": "S3 rồi S4 (ngã quỵ, nằm bất động): Mức 1",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-03",
+      "name": "Ngã kèm tiếng kêu cứu: Mức 1",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-04",
+      "name": "S3 một mình: Mức 2",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-05",
+      "name": "Nằm bất động từ 20 giây sau ngã: Mức 2",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-06",
+      "name": "S2 và vây quanh: Mức 2",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-07",
+      "name": "S2 một mình: Mức 3",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-08",
+      "name": "Âm thanh hoặc từ khóa đơn lẻ: tối đa Mức 3",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-09",
+      "name": "S1 hoặc va đập đơn lẻ: Mức 4",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-10",
+      "name": "Ngã ngắn tự đứng dậy: Mức 4",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-11",
+      "name": "Nâng mức trong cửa sổ gộp",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-12",
+      "name": "Chống lặp, cooldown",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-13",
+      "name": "Trần mức",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-14",
+      "name": "Chất lượng hình thấp",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    },
+    {
+      "code": "R-15",
+      "name": "Ngữ cảnh giờ học, khu vực",
+      "enabled": true,
+      "version": "rules-v0.4",
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

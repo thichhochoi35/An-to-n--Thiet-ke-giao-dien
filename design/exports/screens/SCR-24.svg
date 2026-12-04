@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760">
+  <rect width="1440" height="760" fill="#f1f5f9" />
+  <!-- Top Shell Header -->
+  <rect width="1440" height="60" fill="#0f172a" />
+  <text x="32" y="37" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="700">SCR-24 · Quy tắc và ngưỡng</text>
+  <rect x="1180" y="14" width="228" height="32" rx="6" fill="#dc2626" />
+  <text x="1294" y="35" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="700">Đợt D1 · Máy tính</text>
+
+  <!-- Desktop Artboard (1000px frame) -->
+  <g transform="translate(28, 84)">
+    <rect width="996" height="648" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <!-- Sidebar -->
+    <rect x="12" y="12" width="230" height="624" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+    <text x="26" y="40" fill="#0f172a" font-family="sans-serif" font-size="13" font-weight="700">Điều hướng 37 MH</text>
+    <text x="26" y="64" fill="#1d4ed8" font-family="monospace" font-size="12" font-weight="700">► SCR-24 (Đang chọn)</text>
+    <text x="26" y="92" fill="#64748b" font-family="sans-serif" font-size="11">Vai trò: R1, R5</text>
+    <text x="26" y="112" fill="#64748b" font-family="sans-serif" font-size="11">Nhóm: Mô hình, Quy tắc &amp; Duyệt</text>
+
+    <!-- Mock & Developing Mandatory Banners -->
+    <rect x="260" y="16" width="720" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="274" y="38" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">DỮ LIỆU MẪU · UI Shell (MockClient OpenAPI, is_mock: true)</text>
+
+    <rect x="260" y="58" width="720" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b" />
+    <text x="274" y="81" fill="#78350f" font-family="sans-serif" font-size="12" font-weight="600">Đang phát triển: Mã chưa bàn giao hiển thị Chưa kết nối (đọc từ feature-status.json)</text>
+
+    
+
+    
+
+    <text x="270" y="206" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">Thành phần &amp; Mã chức năng ánh xạ (22 mã)</text>
+    <text x="270" y="224" fill="#64748b" font-family="monospace" font-size="11">RULE-01, RULE-02, RULE-03, RULE-04, RULE-05, RULE-06, RULE-07, R-01, R-02, R-03, R-04, R-05, R-</text>
+    
+    <g transform="translate(270, 235)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">RULE-01</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">Danh sách quy tắc</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">GĐ0 · WP-DEV-09</text>
+    </g>
+
+    <g transform="translate(270, 281)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">RULE-02</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">Phiên bản quy tắc</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">GĐ0 · WP-DEV-09</text>
+    </g>
+
+    <g transform="translate(270, 327)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">RULE-03</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">Ngưỡng tín hiệu</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">GĐ0 · WP-DEV-09</text>
+    </g>
+
+    <g transform="translate(270, 373)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">RULE-04</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">Cửa sổ thời gian</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">GĐ0 · WP-DEV-09</text>
+    </g>
+
+    <g transform="translate(270, 419)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">RULE-05</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">Chống lặp</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">GĐ0 · WP-DEV-09</text>
+    </g>
+
+    <g transform="translate(270, 465)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">RULE-06</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">Kiểm tra quy tắc bằng Replay</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">MVP · WP-DEV-21</text>
+    </g>
+
+    <g transform="translate(270, 511)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">RULE-07</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">Ngữ cảnh giờ học</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">P1 · WP-DEV-26</text>
+    </g>
+
+    <g transform="translate(270, 557)">
+      <rect width="700" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="14" y="24" fill="#0f172a" font-family="monospace" font-size="12" font-weight="700">R-01</text>
+      <text x="115" y="24" fill="#334155" font-family="sans-serif" font-size="12">S3 và âm thanh hoặc từ khóa kêu cứu: Mức 1</text>
+      <rect x="490" y="8" width="90" height="22" rx="4" fill="#e2e8f0" />
+      <text x="535" y="23" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="10" font-weight="600">Đang phát triển</text>
+      <text x="595" y="24" fill="#64748b" font-family="monospace" font-size="11">GĐ0 · WP-DEV-09</text>
+    </g>
+  </g>
+
+  <!-- Mobile (390px) / Guardroom 3m Preview Artboard -->
+  <g transform="translate(1050, 84)">
+    <rect width="362" height="648" rx="24" fill="#ffffff" stroke="#334155" stroke-width="2" />
+    <text x="20" y="38" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="700">Bố cục Mobile 1 tay (390px)</text>
+    <rect x="20" y="54" width="322" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" />
+    <text x="32" y="81" fill="#78350f" font-family="sans-serif" font-size="11" font-weight="700">DỮ LIỆU MẪU · Đang phát triển</text>
+    <rect x="20" y="114" width="322" height="390" rx="10" fill="#f8fafc" stroke="#475569" />
+    <text x="36" y="148" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="700">SCR-24: Quy tắc và ngưỡng</text>
+    <text x="36" y="176" fill="#475569" font-family="sans-serif" font-size="12">Vùng chạm tối thiểu ≥ 44px</text>
+    <text x="36" y="200" fill="#475569" font-family="sans-serif" font-size="12">Định dạng: dd/MM/yyyy HH:mm:ss +07:00</text>
+    <rect x="36" y="428" width="290" height="56" rx="10" fill="#94a3b8" />
+    <text x="181" y="461" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="700">Thao tác (aria-disabled khi DEVELOPING)</text>
+    <!-- Bottom Mobile Nav -->
+    <rect x="12" y="576" width="338" height="60" rx="12" fill="#0f172a" />
+    <text x="181" y="611" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="11">SCR-02 · SCR-03 · SCR-06 · SCR-09 · SCR-37 · 37 MH</text>
+  </g>
+</svg>

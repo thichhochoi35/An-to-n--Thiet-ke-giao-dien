@@ -226,6 +226,30 @@ export const ScreenBanners: React.FC<{
         </div>
       )}
 
+      {des05State === 'DEGRADED' && (
+        <div
+          role="status"
+          className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 text-amber-950 dark:text-amber-100 text-sm font-medium"
+        >
+          <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Giám sát suy giảm (DEGRADED):</strong> Một hoặc nhiều camera/khu vực đang suy giảm chất lượng hình ảnh hoặc mất kết nối tạm thời.
+          </span>
+        </div>
+      )}
+
+      {des05State === 'OVERDUE' && (
+        <div
+          role="alert"
+          className="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-red-400 dark:border-red-700 bg-red-50 dark:bg-red-950/60 text-red-950 dark:text-red-100 text-sm font-semibold"
+        >
+          <Clock className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Quá hạn tiếp nhận (ESCALATION_EXHAUSTED):</strong> Cảnh báo đã vượt thời hạn toàn chuỗi leo thang S1–S4 và yêu cầu tiếp nhận khẩn cấp.
+          </span>
+        </div>
+      )}
+
       {isSseDisconnected && (
         <div
           role="alert"

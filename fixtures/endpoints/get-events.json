@@ -1,0 +1,75 @@
+{
+  "data": [
+    {
+      "id": "evt-101",
+      "code": "EVT-20261202-101",
+      "event_state": "ALERTED",
+      "signal_type": "VID-03",
+      "signal_mode": "ALERT_FULL",
+      "zone_name": "Sân sau & Nhà xe học sinh",
+      "camera_id": "cam-05",
+      "occurred_at": "2026-12-02T08:40:15+07:00",
+      "risk_explanation": "Risk Engine (R-01) kết hợp tín hiệu xô đẩy, giằng co (VID-03) và âm thanh hét, la lớn (AUD-01) trong vùng ROI sân sau.",
+      "escalation_timeline": [
+        {
+          "step": "S0",
+          "at": "2026-12-02T08:40:15+07:00",
+          "target_role": "R4",
+          "outcome": "Phát thông báo Web Push & âm báo Mức 1"
+        },
+        {
+          "step": "S1",
+          "at": "2026-12-02T08:41:15+07:00",
+          "target_role": "R4",
+          "outcome": "Chờ tiếp nhận từ người trực ca sáng"
+        }
+      ],
+      "evidence_id": "evd-001",
+      "is_mock": true
+    },
+    {
+      "id": "evt-102",
+      "code": "EVT-20261202-102",
+      "event_state": "RECORDED_SHADOW",
+      "signal_type": "VID-05",
+      "signal_mode": "SHADOW",
+      "zone_name": "Hành lang Dãy A (Tầng 2)",
+      "camera_id": "cam-04",
+      "occurred_at": "2026-12-02T08:28:12+07:00",
+      "risk_explanation": "Quy tắc R-10: Tín hiệu cho thấy nghi ngờ ngã đột ngột (VID-05) (chế độ SHADOW — chưa gửi cảnh báo thật).",
+      "escalation_timeline": [
+        {
+          "step": "S0",
+          "at": "2026-12-02T08:28:12+07:00",
+          "target_role": "R3",
+          "outcome": "Ghi nhận hàng đợi gán nhãn SHADOW"
+        }
+      ],
+      "evidence_id": "evd-005",
+      "is_mock": true
+    },
+    {
+      "id": "evt-103",
+      "code": "EVT-20261202-103",
+      "event_state": "LABELED",
+      "signal_type": "AUD-04",
+      "signal_mode": "SHADOW",
+      "zone_name": "Khu vực Cổng chính",
+      "camera_id": "cam-01",
+      "occurred_at": "2026-12-02T07:55:03+07:00",
+      "risk_explanation": "Tín hiệu tiếng động lớn đột ngột (AUD-04) gần cổng chính (chế độ SHADOW).",
+      "escalation_timeline": [
+        {
+          "step": "S0",
+          "at": "2026-12-02T07:55:03+07:00",
+          "target_role": "R3",
+          "outcome": "Đã gán nhãn: Tiếng đóng cổng cơ khí"
+        }
+      ],
+      "evidence_id": "evd-006",
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

@@ -1,0 +1,150 @@
+{
+  "data": [
+    {
+      "signal_type": "VID-01",
+      "title": "Người và theo dõi",
+      "category": "VIDEO",
+      "signal_mode": "ALERT_FULL",
+      "model_version": "vis-core-v0.8",
+      "threshold": 0.78,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-02",
+      "title": "Tiếp xúc, va chạm",
+      "category": "VIDEO",
+      "signal_mode": "SHADOW",
+      "model_version": "vis-core-v0.8",
+      "threshold": 0.72,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-03",
+      "title": "Xô đẩy, giằng co",
+      "category": "VIDEO",
+      "signal_mode": "ALERT_FULL",
+      "model_version": "vis-act-v0.6",
+      "threshold": 0.8,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-04",
+      "title": "Đấm, đá, vung tay chân nhanh",
+      "category": "VIDEO",
+      "signal_mode": "ALERT_LOW",
+      "model_version": "vis-act-v0.6",
+      "threshold": 0.75,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-05",
+      "title": "Ngã đột ngột",
+      "category": "VIDEO",
+      "signal_mode": "SHADOW",
+      "model_version": "vis-pose-v0.7",
+      "threshold": 0.7,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-06",
+      "title": "Ngã quỵ",
+      "category": "VIDEO",
+      "signal_mode": "ALERT_LOW",
+      "model_version": "vis-pose-v0.7",
+      "threshold": 0.76,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-07",
+      "title": "Nằm hoặc bất động kéo dài",
+      "category": "VIDEO",
+      "signal_mode": "ALERT_LOW",
+      "model_version": "vis-pose-v0.7",
+      "threshold": 0.74,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-08",
+      "title": "Vây quanh (thử nghiệm)",
+      "category": "VIDEO",
+      "signal_mode": "SHADOW",
+      "model_version": "vis-crowd-v0.4",
+      "threshold": 0.76,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-09",
+      "title": "Chạy tán loạn",
+      "category": "VIDEO",
+      "signal_mode": "OFF",
+      "model_version": "vis-crowd-v0.4",
+      "threshold": 0.85,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-01",
+      "title": "Hét, la lớn",
+      "category": "AUDIO",
+      "signal_mode": "ALERT_FULL",
+      "model_version": "aud-evt-v0.5",
+      "threshold": 0.76,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-02",
+      "title": "Khóc, kêu cứu",
+      "category": "AUDIO",
+      "signal_mode": "ALERT_FULL",
+      "model_version": "aud-evt-v0.5",
+      "threshold": 0.79,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-03",
+      "title": "Va đập mạnh",
+      "category": "AUDIO",
+      "signal_mode": "ALERT_LOW",
+      "model_version": "aud-evt-v0.5",
+      "threshold": 0.74,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-04",
+      "title": "Tiếng động lớn đột ngột",
+      "category": "AUDIO",
+      "signal_mode": "SHADOW",
+      "model_version": "aud-evt-v0.5",
+      "threshold": 0.8,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-05",
+      "title": "To tiếng kéo dài",
+      "category": "AUDIO",
+      "signal_mode": "ALERT_LOW",
+      "model_version": "aud-evt-v0.5",
+      "threshold": 0.71,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-06",
+      "title": "Từ khóa nhóm A: kêu cứu (thử nghiệm, chỉ SHADOW)",
+      "category": "AUDIO",
+      "signal_mode": "SHADOW",
+      "model_version": "aud-kw-v0.2",
+      "threshold": 0.86,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-07",
+      "title": "Từ khóa nhóm B: đe dọa nghiêm trọng (thử nghiệm, chỉ SHADOW)",
+      "category": "AUDIO",
+      "signal_mode": "SHADOW",
+      "model_version": "aud-kw-v0.2",
+      "threshold": 0.88,
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

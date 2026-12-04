@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "id": "dlr-01",
+      "evidence_id": "evd-001",
+      "case_or_alert_ref": "ALT-20261202-001",
+      "reason": "Phục vụ rà soát quy trình phản hồi của Ban điều phối vận hành trường học.",
+      "requested_by": "Phạm Văn Hùng (R4)",
+      "requested_at": "2026-12-02T08:45:00+07:00",
+      "approval_status": "PENDING_SECOND_APPROVAL",
+      "watermark_preview": "NGƯỜI TẢI: Vũ Thị Mai Lan (R5) · 02/12/2026 08:45:00 +07:00",
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

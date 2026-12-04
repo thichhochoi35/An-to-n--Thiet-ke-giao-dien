@@ -1,209 +1,303 @@
 import {FeatureEntry, FeaturePhase, FeatureStatusDocument} from '../types/contract';
 
-interface RegistrySeed {
+export type FeatureMilestone = 'M1 (tuần 8)' | 'M2 (tuần 9–22)' | 'M4 (P1)';
+
+export interface RegistrySeed {
   code: string;
   name: string;
   group: string;
   phase: FeaturePhase;
+  milestone: FeatureMilestone;
   screens: string[];
+  wp_dev: string;
+  test_group: string;
+  ops_group: string;
   typeD?: boolean;
 }
 
+export const GROUP_SUMMARY_ORDER: Array<{group: string; expectedCount: number}> = [
+  {group: '1. Tổng quan', expectedCount: 11},
+  {group: '2. Giám sát', expectedCount: 24},
+  {group: '3. Sự kiện, cảnh báo, thông báo', expectedCount: 21},
+  {group: '4. Xác minh và bằng chứng', expectedCount: 17},
+  {group: '5. Vụ việc', expectedCount: 12},
+  {group: '6. Gán nhãn và đánh giá AI', expectedCount: 9},
+  {group: '7. Thống kê và báo cáo', expectedCount: 11},
+  {group: '8. Người dùng và lịch trực', expectedCount: 12},
+  {group: '9. Cấu hình và hệ thống', expectedCount: 29},
+  {group: '10. Diễn tập', expectedCount: 5},
+  {group: '11. Tín hiệu AI', expectedCount: 16},
+  {group: '12. Quy tắc Risk Engine', expectedCount: 15},
+];
+
+export interface GateReadinessRow {
+  gate: string;
+  milestone: string;
+  criteria: string;
+  evidence: string;
+  approver: string;
+}
+
+export const GATES_TABLE: GateReadinessRow[] = [
+  {
+    gate: 'G-1',
+    milestone: 'M0 (tuần 2)',
+    criteria: 'Hợp đồng OpenAPI v1.0 chốt; quyết định công nghệ duyệt; môi trường dựng xong; Sổ đăng ký phát hành; điều kiện tiên quyết đã khởi động',
+    evidence: 'OpenAPI v1.0, ADR, biên bản',
+    approver: 'QLDA, nhà trường',
+  },
+  {
+    gate: 'G0',
+    milestone: 'M1 (tuần 8)',
+    criteria: 'Đạt ngưỡng Go/No-Go ở Đặc tả 2.6 (Go, Go có điều kiện hoặc No-Go); WP-DEV-01 đến 15 bàn giao; D1 và D2 của Thiết kế xong',
+    evidence: 'Báo cáo Go/No-Go (TST-06), Gói bàn giao v0.4',
+    approver: 'Nhà trường quyết định; QLDA tổng hợp',
+  },
+  {
+    gate: 'G1',
+    milestone: 'M2 (tuần 9–22)',
+    criteria: 'Nghiệm thu từng nhóm mục 7 và chỉ tiêu mục 10 đạt; chaos, bảo mật, riêng tư, tải đạt; không còn S1, không còn S2 mở; WP-DEV-16 đến 24 bàn giao; D3 xong',
+    evidence: 'Báo cáo cổng G1, Gói bàn giao v1.0-rc',
+    approver: 'QLDA, nhà trường',
+  },
+  {
+    gate: 'G2',
+    milestone: 'M3',
+    criteria: 'Điều kiện chuyển chế độ Đặc tả 5.5 cho từng loại tín hiệu; Drill ít nhất 3 lần liên tiếp đạt; tập huấn đủ; văn bản phạm vi cam kết đã ký',
+    evidence: 'Biên bản Drill, biên bản tập huấn, biên bản hai người duyệt',
+    approver: 'Hai người duyệt (quản trị dữ liệu và người quản lý)',
+  },
+  {
+    gate: 'G3',
+    milestone: 'M4',
+    criteria: 'P1 bàn giao và nghiệm thu',
+    evidence: 'Báo cáo cổng G3',
+    approver: 'QLDA, nhà trường',
+  },
+];
+
 export const REGISTRY_CATALOG: RegistrySeed[] = [
-  // USER (6)
-  {code: 'USER-01', name: 'Danh sách và tạo tài khoản người dùng', group: 'USER', phase: 'GĐ0', screens: ['SCR-32']},
-  {code: 'USER-02', name: 'Cập nhật vai trò và trạng thái tài khoản', group: 'USER', phase: 'GĐ0', screens: ['SCR-32']},
-  {code: 'USER-03', name: 'Xem ma trận phân quyền R1–R7 và hồ sơ cá nhân', group: 'USER', phase: 'GĐ0', screens: ['SCR-32']},
-  {code: 'USER-04', name: 'Đăng nhập, đăng xuất và đổi mật khẩu phiên', group: 'USER', phase: 'GĐ0', screens: ['SCR-01']},
-  {code: 'USER-05', name: 'Thu hồi phiên đăng nhập từ xa', group: 'USER', phase: 'GĐ0', screens: ['SCR-01']},
-  {code: 'USER-06', name: 'Cảnh báo hết phiên và khóa tự động', group: 'USER', phase: 'GĐ0', screens: ['SCR-01']},
+  // 1. Tổng quan (11)
+  {code: 'DASH-01', name: 'Trạng thái giám sát', group: '1. Tổng quan', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-02'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-02', name: 'Cảnh báo cần xử lý', group: '1. Tổng quan', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-02'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-03', name: 'Vụ việc đang xử lý', group: '1. Tổng quan', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-02'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-04', name: 'Trạng thái AI', group: '1. Tổng quan', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-02', 'SCR-28'], wp_dev: 'WP-DEV-13', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-05', name: 'Trạng thái hệ thống', group: '1. Tổng quan', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-02', 'SCR-28'], wp_dev: 'WP-DEV-13', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-06', name: 'Hoạt động gần đây', group: '1. Tổng quan', phase: 'MVP', milestone: 'M1 (tuần 8)', screens: ['SCR-02'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-07', name: 'Tình trạng khu vực', group: '1. Tổng quan', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-02'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-08', name: 'Người trực hiện tại', group: '1. Tổng quan', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-02'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-09', name: 'Chế độ tín hiệu hiện hành', group: '1. Tổng quan', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-02', 'SCR-23'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-10', name: 'Thống kê cảnh báo', group: '1. Tổng quan', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
+  {code: 'DASH-11', name: 'Điểm nóng', group: '1. Tổng quan', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 12, 15', ops_group: 'OPS-05'},
 
-  // DASH (11)
-  {code: 'DASH-01', name: 'Tổng quan trạng thái giám sát theo khu vực', group: 'DASH', phase: 'GĐ0', screens: ['SCR-02']},
-  {code: 'DASH-02', name: 'Bộ đếm cảnh báo an toàn đang mở theo mức 1–4', group: 'DASH', phase: 'MVP', screens: ['SCR-02']},
-  {code: 'DASH-03', name: 'Danh sách cảnh báo ưu tiên cao nhất', group: 'DASH', phase: 'MVP', screens: ['SCR-02']},
-  {code: 'DASH-04', name: 'Tình trạng sức khỏe camera và hạ tầng nổi bật', group: 'DASH', phase: 'GĐ0', screens: ['SCR-02', 'SCR-28']},
-  {code: 'DASH-05', name: 'Tình trạng mô hình AI và Watchdog', group: 'DASH', phase: 'GĐ0', screens: ['SCR-02', 'SCR-28']},
-  {code: 'DASH-06', name: 'Thông tin ca trực hiện hành và người phụ trách', group: 'DASH', phase: 'MVP', screens: ['SCR-02']},
-  {code: 'DASH-07', name: 'Tóm tắt vụ việc đang xử lý', group: 'DASH', phase: 'MVP', screens: ['SCR-02']},
-  {code: 'DASH-08', name: 'Lối tắt thao tác khẩn cấp cho phòng trực', group: 'DASH', phase: 'MVP', screens: ['SCR-02']},
-  {code: 'DASH-09', name: 'Chỉ báo chế độ tín hiệu (OFF/SHADOW/ALERT)', group: 'DASH', phase: 'GĐ0', screens: ['SCR-02', 'SCR-23']},
-  {code: 'DASH-10', name: 'Thống kê thời gian phản hồi trung vị', group: 'DASH', phase: 'P1', screens: ['SCR-02', 'SCR-31']},
-  {code: 'DASH-11', name: 'Xu hướng sự cố kỹ thuật và cảnh báo theo kỳ', group: 'DASH', phase: 'P1', screens: ['SCR-02', 'SCR-31']},
+  // 2. Giám sát (24): CAM (10), ZONE (7), QLT (7)
+  {code: 'CAM-01', name: 'Danh sách camera', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-12'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-02', name: 'Thêm camera', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-13'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-03', name: 'Sửa camera', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-13'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-04', name: 'Kích hoạt hoặc vô hiệu hóa camera', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-13'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-05', name: 'Kiểm tra kết nối', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-13'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-06', name: 'Xem trực tiếp', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-14'], wp_dev: 'WP-DEV-03', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-07', name: 'Lịch sử trạng thái camera', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-12'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-08', name: 'Giới hạn kết nối', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-12'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-09', name: 'Bảo trì có thời hạn', group: '2. Giám sát', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-13'], wp_dev: 'WP-DEV-22', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
+  {code: 'CAM-10', name: 'Kiểm định camera', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-13'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-01, 04'},
 
-  // ALT (11)
-  {code: 'ALT-01', name: 'Danh sách cảnh báo trực tiếp và lọc theo mức/trạng thái', group: 'ALT', phase: 'MVP', screens: ['SCR-03']},
-  {code: 'ALT-02', name: 'Chi tiết cảnh báo và giải thích từ Risk Engine', group: 'ALT', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'ALT-03', name: 'Phân loại tách biệt cảnh báo an toàn và sự cố kỹ thuật', group: 'ALT', phase: 'MVP', screens: ['SCR-03']},
-  {code: 'ALT-04', name: 'Tiếp nhận cảnh báo một chạm (Acknowledge)', group: 'ALT', phase: 'MVP', screens: ['SCR-04', 'SCR-05']},
-  {code: 'ALT-05', name: 'Âm báo phân biệt theo 4 mức và lặp đến khi tiếp nhận', group: 'ALT', phase: 'MVP', screens: ['SCR-03', 'SCR-05']},
-  {code: 'ALT-06', name: 'Màn hình báo động toàn màn hình Mức 1 / ESCALATION_EXHAUSTED', group: 'ALT', phase: 'MVP', screens: ['SCR-05']},
-  {code: 'ALT-07', name: 'Đồng hồ đếm ngược hạn tiếp nhận', group: 'ALT', phase: 'MVP', screens: ['SCR-03']},
-  {code: 'ALT-08', name: 'Lịch sử chuyển trạng thái và bước leo thang S0–S4', group: 'ALT', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'ALT-09', name: 'Tạm hoãn cảnh báo có lý do (Snooze)', group: 'ALT', phase: 'MVP', screens: ['SCR-03']},
-  {code: 'ALT-10', name: 'Nhật ký gửi thông báo của từng cảnh báo', group: 'ALT', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'ALT-11', name: 'Chế độ hiển thị phòng trực 3 mét cho cảnh báo', group: 'ALT', phase: 'MVP', screens: ['SCR-03']},
+  {code: 'ZONE-01', name: 'Danh sách khu vực', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-15'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'ZONE-02', name: 'Thêm hoặc sửa khu vực', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-15'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'ZONE-03', name: 'Gán camera vào khu vực', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-15'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'ZONE-04', name: 'Vùng quan sát', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-15'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'ZONE-05', name: 'Vùng che riêng tư', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-15'], wp_dev: 'WP-DEV-02', test_group: 'TST-03, 10', ops_group: 'OPS-04', typeD: true},
+  {code: 'ZONE-06', name: 'Trạng thái khu vực', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-15'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'ZONE-07', name: 'Ngưỡng theo khu vực', group: '2. Giám sát', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-15'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
 
-  // VER (12)
-  {code: 'VER-01', name: 'Quy trình xác minh nhanh tối đa 3 thao tác', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-02', name: 'Phát clip bằng chứng tại chỗ trong ≤3 giây', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-03', name: 'Đối chiếu góc nhìn đa camera cùng khu vực', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-04', name: 'Hiển thị ngưỡng kích hoạt và tín hiệu đóng góp', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-05', name: 'Ghi nhận kết quả CONFIRMED', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-06', name: 'Ghi nhận kết quả FALSE_POSITIVE kèm lý do', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-07', name: 'Ghi nhận kết quả INCONCLUSIVE / NEED_ONSITE_CHECK / DUPLICATE', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-08', name: 'Ghi hành động xử lý tại hiện trường', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-09', name: 'Liên kết cảnh báo vào vụ việc mới hoặc hiện có', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-10', name: 'Đính kèm ghi chú trung tính không gán danh tính', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-11', name: 'Yêu cầu kiểm tra thực địa cho tổ bảo vệ', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
-  {code: 'VER-12', name: 'Đóng cảnh báo sau xác minh và lưu vết', group: 'VER', phase: 'MVP', screens: ['SCR-04']},
+  {code: 'QLT-01', name: 'Độ sáng', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-16'], wp_dev: 'WP-DEV-04', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'QLT-02', name: 'Độ rõ', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-16'], wp_dev: 'WP-DEV-04', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'QLT-03', name: 'Hình đứng', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-16'], wp_dev: 'WP-DEV-04', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'QLT-04', name: 'Camera bị che', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-16'], wp_dev: 'WP-DEV-04', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'QLT-05', name: 'Thay đổi góc nhìn', group: '2. Giám sát', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-16'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'QLT-06', name: 'Đánh giá khả năng quan sát', group: '2. Giám sát', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-16'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
+  {code: 'QLT-07', name: 'Đồng bộ giờ', group: '2. Giám sát', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-16'], wp_dev: 'WP-DEV-04', test_group: 'TST-03, 10', ops_group: 'OPS-04'},
 
-  // EVD (5)
-  {code: 'EVD-01', name: 'Phát luồng bằng chứng lưu trữ an toàn', group: 'EVD', phase: 'GĐ0', screens: ['SCR-04', 'SCR-18']},
-  {code: 'EVD-02', name: 'Kiểm tra mã băm toàn vẹn bằng chứng', group: 'EVD', phase: 'GĐ0', screens: ['SCR-18']},
-  {code: 'EVD-03', name: 'Nhật ký truy cập và xem bằng chứng', group: 'EVD', phase: 'GĐ0', screens: ['SCR-33']},
-  {code: 'EVD-04', name: 'Lớp hình mờ động (tên người xem + thời gian)', group: 'EVD', phase: 'GĐ0', screens: ['SCR-04', 'SCR-14']},
-  {code: 'EVD-05', name: 'Yêu cầu tải bằng chứng và duyệt hai người (Loại D)', group: 'EVD', phase: 'MVP', screens: ['SCR-34', 'SCR-26'], typeD: true},
+  // 3. Sự kiện, cảnh báo, thông báo (21): EVT (2), ALT (11), NOT (8)
+  {code: 'EVT-01', name: 'Danh sách sự kiện', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-17'], wp_dev: 'WP-DEV-10', test_group: 'TST-03, 14', ops_group: 'OPS-05'},
+  {code: 'EVT-02', name: 'Chi tiết sự kiện', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-10', test_group: 'TST-03, 14', ops_group: 'OPS-05'},
 
-  // DUTY (6)
-  {code: 'DUTY-01', name: 'Lập và xem lịch trực theo ca', group: 'DUTY', phase: 'MVP', screens: ['SCR-11']},
-  {code: 'DUTY-02', name: 'Cấu hình chuỗi leo thang S0–S4 theo ca', group: 'DUTY', phase: 'MVP', screens: ['SCR-11']},
-  {code: 'DUTY-03', name: 'Bàn giao ca trực và ghi chú tồn đọng', group: 'DUTY', phase: 'MVP', screens: ['SCR-10']},
-  {code: 'DUTY-04', name: 'Phân công khu vực phụ trách theo người trực', group: 'DUTY', phase: 'MVP', screens: ['SCR-11']},
-  {code: 'DUTY-05', name: 'Theo dõi trạng thái điểm danh nhận ca', group: 'DUTY', phase: 'MVP', screens: ['SCR-11']},
-  {code: 'DUTY-06', name: 'Nhận ca và kiểm tra sẵn sàng thiết bị trực', group: 'DUTY', phase: 'MVP', screens: ['SCR-06']},
+  {code: 'ALT-01', name: 'Danh sách cảnh báo', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-03'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-02', name: 'Chi tiết cảnh báo', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-03', name: 'Phân loại mức 1–4 và nhóm', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-03'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-04', name: 'Tiếp nhận', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04', 'SCR-05'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-05', name: 'Theo dõi hạn', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-03', 'SCR-05'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-06', name: 'Leo thang', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-05'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-07', name: 'Gộp cảnh báo trùng', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-03'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-08', name: 'Nâng mức', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-09', name: 'Tạm hoãn', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-03'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-10', name: 'Lịch sử thông báo', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-16', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'ALT-11', name: 'Gộp thông báo theo giờ', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-03'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
 
-  // NOT (8)
-  {code: 'NOT-01', name: 'Đăng ký Web Push VAPID trên trình duyệt/PWA', group: 'NOT', phase: 'MVP', screens: ['SCR-37']},
-  {code: 'NOT-02', name: 'Cấu hình quy tắc gửi thông báo theo mức cảnh báo', group: 'NOT', phase: 'MVP', screens: ['SCR-11']},
-  {code: 'NOT-03', name: 'Hướng dẫn cài đặt PWA iOS 16.4+ và xử lý từ chối quyền', group: 'NOT', phase: 'MVP', screens: ['SCR-37']},
-  {code: 'NOT-04', name: 'Cảnh báo lỗi kênh thông báo trên Watchdog', group: 'NOT', phase: 'GĐ0', screens: ['SCR-28']},
-  {code: 'NOT-05', name: 'Xin quyền âm thanh và kiểm tra chuông khi nhận ca', group: 'NOT', phase: 'MVP', screens: ['SCR-06']},
-  {code: 'NOT-06', name: 'Chính sách thời gian chờ leo thang giữa các cấp', group: 'NOT', phase: 'MVP', screens: ['SCR-11']},
-  {code: 'NOT-07', name: 'Thông báo kênh diễn tập tách biệt cảnh báo thật', group: 'NOT', phase: 'GĐ0', screens: ['SCR-30']},
-  {code: 'NOT-08', name: 'Gửi thử thông báo Web Push và kiểm tra độ trễ', group: 'NOT', phase: 'MVP', screens: ['SCR-37']},
+  {code: 'NOT-01', name: 'Web Push', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-37'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'NOT-02', name: 'Người nhận theo lịch trực', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-11'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'NOT-03', name: 'Kênh thông báo thứ hai', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-37'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-07'},
+  {code: 'NOT-04', name: 'Còi cục bộ', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-28'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-07'},
+  {code: 'NOT-05', name: 'Kiểm tra sẵn sàng', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-06'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'NOT-06', name: 'Chính sách leo thang', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-11'], wp_dev: 'WP-DEV-17', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'NOT-07', name: 'Kênh thử nghiệm', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-30'], wp_dev: 'WP-DEV-14', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
+  {code: 'NOT-08', name: 'Email và kênh bổ sung', group: '3. Sự kiện, cảnh báo, thông báo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-37'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 07, 08', ops_group: 'OPS-05'},
 
-  // CASE (12)
-  {code: 'CASE-01', name: 'Tạo và xem hồ sơ chi tiết vụ việc', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-02', name: 'Danh sách vụ việc kèm bộ lọc trạng thái và mức độ', group: 'CASE', phase: 'MVP', screens: ['SCR-07']},
-  {code: 'CASE-03', name: 'Cập nhật thông tin và phân công xử lý vụ việc', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-04', name: 'Ghi nhật ký diễn biến xử lý vụ việc', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-05', name: 'Chuyển trạng thái vụ việc OPEN/IN_PROGRESS/WAITING/CLOSED', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-06', name: 'Gắn kết nhiều cảnh báo vào cùng vụ việc', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-07', name: 'Mở lại vụ việc đã đóng (REOPENED)', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-08', name: 'Hủy vụ việc ghi nhận nhầm (CANCELLED)', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-09', name: 'Đính kèm tham chiếu bằng chứng vào vụ việc', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-10', name: 'Tìm kiếm vụ việc theo thời gian và khu vực', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-11', name: 'Tổng hợp kết luận xử lý không nêu danh tính', group: 'CASE', phase: 'MVP', screens: ['SCR-08']},
-  {code: 'CASE-12', name: 'Báo sự việc thủ công từ điện thoại hiện trường', group: 'CASE', phase: 'MVP', screens: ['SCR-09']},
+  // 4. Xác minh và bằng chứng (17): VER (12), EVD (5)
+  {code: 'VER-01', name: 'Xem chi tiết sự kiện', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-02', name: 'Xem clip bằng chứng', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-03', name: 'Xem ảnh bằng chứng', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-04', name: 'Dòng thời gian', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-05', name: 'Kết quả xác minh', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-06', name: 'Mã lý do', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-07', name: 'Ghi nhận hành động', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-08', name: 'Chuyển người xử lý', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-09', name: 'Theo dõi xử lý', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-10', name: 'Yêu cầu bổ sung thông tin', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-04'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-11', name: 'Biên bản xác minh', group: '4. Xác minh và bằng chứng', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-04'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'VER-12', name: 'Đính kèm tài liệu', group: '4. Xác minh và bằng chứng', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-04'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
 
-  // CAM (10)
-  {code: 'CAM-01', name: 'Danh sách camera và trạng thái kết nối nổi bật lỗi', group: 'CAM', phase: 'GĐ0', screens: ['SCR-12']},
-  {code: 'CAM-02', name: 'Chi tiết thông số camera (không lộ mật khẩu)', group: 'CAM', phase: 'GĐ0', screens: ['SCR-13']},
-  {code: 'CAM-03', name: 'Thêm mới camera với tham chiếu bảo mật', group: 'CAM', phase: 'GĐ0', screens: ['SCR-13']},
-  {code: 'CAM-04', name: 'Cập nhật cấu hình camera và gán khu vực', group: 'CAM', phase: 'GĐ0', screens: ['SCR-13']},
-  {code: 'CAM-05', name: 'Kiểm tra kết nối luồng camera (Test stream)', group: 'CAM', phase: 'GĐ0', screens: ['SCR-13']},
-  {code: 'CAM-06', name: 'Xem luồng trực tiếp có hình mờ động', group: 'CAM', phase: 'GĐ0', screens: ['SCR-14']},
-  {code: 'CAM-07', name: 'Theo dõi camera mất kết nối và tự động nối lại', group: 'CAM', phase: 'GĐ0', screens: ['SCR-12']},
-  {code: 'CAM-08', name: 'Thống kê nhanh tỷ lệ camera hoạt động/suy giảm', group: 'CAM', phase: 'GĐ0', screens: ['SCR-12']},
-  {code: 'CAM-09', name: 'Kiểm định góc nhìn và độ phủ camera (Qualification)', group: 'CAM', phase: 'GĐ0', screens: ['SCR-13']},
-  {code: 'CAM-10', name: 'Bật/tắt chế độ bảo trì và lịch sử trạng thái camera', group: 'CAM', phase: 'GĐ0', screens: ['SCR-13']},
+  {code: 'EVD-01', name: 'Cắt clip bằng chứng', group: '4. Xác minh và bằng chứng', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-04', 'SCR-18'], wp_dev: 'WP-DEV-10', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'EVD-02', name: 'Siêu dữ liệu và mã băm', group: '4. Xác minh và bằng chứng', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-04'], wp_dev: 'WP-DEV-10', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'EVD-03', name: 'Nhật ký truy cập bằng chứng', group: '4. Xác minh và bằng chứng', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-33'], wp_dev: 'WP-DEV-10', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'EVD-04', name: 'Hình mờ động', group: '4. Xác minh và bằng chứng', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-04', 'SCR-14'], wp_dev: 'WP-DEV-03', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05'},
+  {code: 'EVD-05', name: 'Duyệt tải clip (hai người)', group: '4. Xác minh và bằng chứng', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-34'], wp_dev: 'WP-DEV-18', test_group: 'TST-03, 09, 10', ops_group: 'OPS-05', typeD: true},
 
-  // ZONE (7)
-  {code: 'ZONE-01', name: 'Danh sách khu vực giám sát và trạng thái phủ', group: 'ZONE', phase: 'GĐ0', screens: ['SCR-15']},
-  {code: 'ZONE-02', name: 'Tạo mới khu vực trường học', group: 'ZONE', phase: 'GĐ0', screens: ['SCR-15']},
-  {code: 'ZONE-03', name: 'Cập nhật khu vực và trạng thái DEGRADED/PARTIAL', group: 'ZONE', phase: 'GĐ0', screens: ['SCR-15']},
-  {code: 'ZONE-04', name: 'Vẽ và chỉnh sửa vùng quan sát (ROI)', group: 'ZONE', phase: 'GĐ0', screens: ['SCR-15']},
-  {code: 'ZONE-05', name: 'Thiết lập vùng che riêng tư (Loại D)', group: 'ZONE', phase: 'GĐ0', screens: ['SCR-15', 'SCR-26'], typeD: true},
-  {code: 'ZONE-06', name: 'Liên kết camera vào từng khu vực', group: 'ZONE', phase: 'GĐ0', screens: ['SCR-15']},
-  {code: 'ZONE-07', name: 'Hiển thị bản đồ trạng thái phủ khu vực', group: 'ZONE', phase: 'GĐ0', screens: ['SCR-15']},
+  // 5. Vụ việc (12)
+  {code: 'CASE-01', name: 'Tạo hồ sơ vụ việc', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-02', name: 'Danh sách vụ việc', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-07'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-03', name: 'Chi tiết vụ việc', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-04', name: 'Liên kết sự kiện', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-05', name: 'Ghi diễn biến', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-06', name: 'Giao người phụ trách', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-07', name: 'Theo dõi tiến độ', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-08', name: 'Đóng vụ việc', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-09', name: 'Mở lại vụ việc', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-08'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-10', name: 'Xuất báo cáo vụ việc', group: '5. Vụ việc', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-08'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-11', name: 'Thống kê vụ việc', group: '5. Vụ việc', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'CASE-12', name: 'Báo sự việc thủ công', group: '5. Vụ việc', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-09'], wp_dev: 'WP-DEV-19', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
 
-  // QLT (7)
-  {code: 'QLT-01', name: 'Theo dõi độ sáng và độ tương phản khung hình', group: 'QLT', phase: 'GĐ0', screens: ['SCR-16']},
-  {code: 'QLT-02', name: 'Phát hiện mờ nhòe hoặc che khuất ống kính', group: 'QLT', phase: 'GĐ0', screens: ['SCR-16']},
-  {code: 'QLT-03', name: 'Giám sát tốc độ khung hình (FPS) và mất gói', group: 'QLT', phase: 'GĐ0', screens: ['SCR-16']},
-  {code: 'QLT-04', name: 'Kiểm tra sai lệch đồng bộ giờ NTP (+07:00)', group: 'QLT', phase: 'GĐ0', screens: ['SCR-16']},
-  {code: 'QLT-05', name: 'Cảnh báo suy giảm chất lượng đầu vào cho AI', group: 'QLT', phase: 'GĐ0', screens: ['SCR-16']},
-  {code: 'QLT-06', name: 'Biểu đồ chất lượng hình ảnh theo thời gian', group: 'QLT', phase: 'GĐ0', screens: ['SCR-16']},
-  {code: 'QLT-07', name: 'Chẩn đoán và khuyến nghị hiệu chỉnh camera', group: 'QLT', phase: 'GĐ0', screens: ['SCR-16']},
+  // 6. Gán nhãn và đánh giá AI (9)
+  {code: 'LBL-01', name: 'Hàng đợi gán nhãn', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-19'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-02', name: 'Gán nhãn', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-19'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-03', name: 'Nhãn thời điểm', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-19'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-04', name: 'Gán nhãn kép', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-19'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-05', name: 'Quản lý bộ dữ liệu', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-21'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-06', name: 'Báo sự việc AI bỏ sót', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-20'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-07', name: 'Tính chỉ số chất lượng', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-21'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-08', name: 'Replay thủ công', group: '6. Gán nhãn và đánh giá AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-22'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'LBL-09', name: 'Replay tự động', group: '6. Gán nhãn và đánh giá AI', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-22'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
 
-  // EVT (2)
-  {code: 'EVT-01', name: 'Danh sách sự kiện phát hiện theo trạng thái và chế độ', group: 'EVT', phase: 'GĐ0', screens: ['SCR-17']},
-  {code: 'EVT-02', name: 'Chi tiết sự kiện và dòng thời gian leo thang', group: 'EVT', phase: 'GĐ0', screens: ['SCR-18']},
+  // 7. Thống kê và báo cáo (11)
+  {code: 'REP-01', name: 'Thống kê cảnh báo', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-02', name: 'Thống kê theo mức', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-03', name: 'Thống kê theo khu vực', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-04', name: 'Thống kê xác minh', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-05', name: 'Thống kê vụ việc', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-06', name: 'Thời gian xử lý', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-07', name: 'Điểm nóng', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-08', name: 'Chất lượng AI', group: '7. Thống kê và báo cáo', phase: 'MVP', milestone: 'M1 (tuần 8)', screens: ['SCR-21'], wp_dev: 'WP-DEV-11', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-09', name: 'Báo cáo vận hành', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-10', name: 'Xuất báo cáo', group: '7. Thống kê và báo cáo', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-31'], wp_dev: 'WP-DEV-25', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
+  {code: 'REP-11', name: 'Truy vấn dữ liệu nền', group: '7. Thống kê và báo cáo', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-31'], wp_dev: 'WP-DEV-23', test_group: 'TST-03, 06', ops_group: 'OPS-05'},
 
-  // LBL (9)
-  {code: 'LBL-01', name: 'Hàng đợi sự kiện chờ gán nhãn độc lập', group: 'LBL', phase: 'GĐ0', screens: ['SCR-19']},
-  {code: 'LBL-02', name: 'Giao diện xem clip SHADOW và gán nhãn chuẩn', group: 'LBL', phase: 'GĐ0', screens: ['SCR-19']},
-  {code: 'LBL-03', name: 'Đánh dấu nhiễu hoặc ngoại lệ môi trường', group: 'LBL', phase: 'GĐ0', screens: ['SCR-19']},
-  {code: 'LBL-04', name: 'Kiểm tra chéo độ đồng thuận giữa người gán nhãn', group: 'LBL', phase: 'GĐ0', screens: ['SCR-19']},
-  {code: 'LBL-05', name: 'Quản lý tập dữ liệu đánh giá (tập giữ kín)', group: 'LBL', phase: 'GĐ0', screens: ['SCR-21']},
-  {code: 'LBL-06', name: 'Báo sự việc AI bỏ sót để bổ sung mẫu', group: 'LBL', phase: 'GĐ0', screens: ['SCR-20']},
-  {code: 'LBL-07', name: 'Chỉ số chất lượng AI (Precision/Recall/F1)', group: 'LBL', phase: 'GĐ0', screens: ['SCR-21']},
-  {code: 'LBL-08', name: 'Chạy phát lại (Replay) mô hình trên tập giữ kín', group: 'LBL', phase: 'GĐ0', screens: ['SCR-22']},
-  {code: 'LBL-09', name: 'So sánh kết quả Replay giữa các phiên bản mô hình', group: 'LBL', phase: 'GĐ0', screens: ['SCR-22']},
+  // 8. Người dùng và lịch trực (12): USER (6), DUTY (6)
+  {code: 'USER-01', name: 'Quản lý tài khoản', group: '8. Người dùng và lịch trực', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-32'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 09', ops_group: 'OPS-10'},
+  {code: 'USER-02', name: 'Quản lý vai trò', group: '8. Người dùng và lịch trực', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-32'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 09', ops_group: 'OPS-10'},
+  {code: 'USER-03', name: 'Phân quyền', group: '8. Người dùng và lịch trực', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-32'], wp_dev: 'WP-DEV-12', test_group: 'TST-03, 09', ops_group: 'OPS-10'},
+  {code: 'USER-04', name: 'Đổi mật khẩu', group: '8. Người dùng và lịch trực', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-01'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 09', ops_group: 'OPS-10'},
+  {code: 'USER-05', name: 'Thu hồi phiên', group: '8. Người dùng và lịch trực', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-01', 'SCR-32'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 09', ops_group: 'OPS-10'},
+  {code: 'USER-06', name: 'MFA', group: '8. Người dùng và lịch trực', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-01'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 09', ops_group: 'OPS-10'},
 
-  // REP (11)
-  {code: 'REP-01', name: 'Báo cáo tổng hợp tình hình an toàn theo tuần/tháng', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-02', name: 'Báo cáo SLA tiếp nhận và xác minh cảnh báo', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-03', name: 'Báo cáo tỷ lệ xác minh CONFIRMED vs FALSE_POSITIVE', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-04', name: 'Báo cáo tổng hợp vụ việc theo khu vực (không xếp hạng cá nhân)', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-05', name: 'Báo cáo độ sẵn sàng và thời gian uptime camera', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-06', name: 'Báo cáo chất lượng hình ảnh và suy giảm khu vực', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-07', name: 'Báo cáo hiệu quả ca trực và bàn giao', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-08', name: 'Báo cáo chất lượng mô hình AI Go/No-Go', group: 'REP', phase: 'GĐ0', screens: ['SCR-21', 'SCR-31']},
-  {code: 'REP-09', name: 'Báo cáo diễn tập ứng phó khẩn cấp', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-10', name: 'Báo cáo sử dụng dung lượng lưu trữ bằng chứng', group: 'REP', phase: 'P1', screens: ['SCR-31']},
-  {code: 'REP-11', name: 'Xuất báo cáo có hiển thị khoảng thời gian và phạm vi dữ liệu', group: 'REP', phase: 'P1', screens: ['SCR-31']},
+  {code: 'DUTY-01', name: 'Lịch trực', group: '8. Người dùng và lịch trực', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-11'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'DUTY-02', name: 'Thứ tự leo thang', group: '8. Người dùng và lịch trực', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-11'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'DUTY-03', name: 'Bàn giao ca', group: '8. Người dùng và lịch trực', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-10'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'DUTY-04', name: 'Người trực dự phòng', group: '8. Người dùng và lịch trực', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-11'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'DUTY-05', name: 'Lịch sử trực', group: '8. Người dùng và lịch trực', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-11'], wp_dev: 'WP-DEV-26', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
+  {code: 'DUTY-06', name: 'Nhận ca', group: '8. Người dùng và lịch trực', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-06'], wp_dev: 'WP-DEV-20', test_group: 'TST-03, 09', ops_group: 'OPS-05'},
 
-  // AI (9)
-  {code: 'AI-01', name: 'Danh sách mô hình AI và trạng thái chạy', group: 'AI', phase: 'GĐ0', screens: ['SCR-23']},
-  {code: 'AI-02', name: 'Quản lý phiên bản mô hình đang triển khai', group: 'AI', phase: 'GĐ0', screens: ['SCR-23']},
-  {code: 'AI-03', name: 'Theo dõi tải CPU/GPU và hàng đợi suy luận AI', group: 'AI', phase: 'GĐ0', screens: ['SCR-23']},
-  {code: 'AI-04', name: 'Hiển thị danh mục 16 loại tín hiệu VID-01..09, AUD-01..07', group: 'AI', phase: 'GĐ0', screens: ['SCR-23']},
-  {code: 'AI-05', name: 'Trạng thái chế độ từng loại tín hiệu (OFF/SHADOW/ALERT)', group: 'AI', phase: 'GĐ0', screens: ['SCR-23']},
-  {code: 'AI-06', name: 'Cảnh báo quá tải mô hình AI và suy giảm suy luận', group: 'AI', phase: 'GĐ0', screens: ['SCR-23']},
-  {code: 'AI-07', name: 'Chuyển chế độ tín hiệu xác nhận 2 bước + Duyệt 2 người (Loại D)', group: 'AI', phase: 'GĐ0', screens: ['SCR-23', 'SCR-26'], typeD: true},
-  {code: 'AI-08', name: 'Lịch sử thay đổi phiên bản và chế độ tín hiệu', group: 'AI', phase: 'GĐ0', screens: ['SCR-23']},
-  {code: 'AI-09', name: 'Quản lý danh mục từ khóa âm thanh (Loại D)', group: 'AI', phase: 'P2', screens: ['SCR-25', 'SCR-26'], typeD: true},
+  // 9. Cấu hình và hệ thống (29): AI (9), RULE (7), STORE (4), SYS (9)
+  {code: 'AI-01', name: 'Danh sách mô hình', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-23'], wp_dev: 'WP-DEV-05', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AI-02', name: 'Phiên bản mô hình', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-23'], wp_dev: 'WP-DEV-05', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AI-03', name: 'Trạng thái AI Worker', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-23'], wp_dev: 'WP-DEV-05', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AI-04', name: 'Bật tắt loại tín hiệu', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-23'], wp_dev: 'WP-DEV-09', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AI-05', name: 'Chế độ SHADOW', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-23'], wp_dev: 'WP-DEV-09', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AI-06', name: 'Chế độ ALERT_LOW', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-23'], wp_dev: 'WP-DEV-21', test_group: 'TST-05, 06', ops_group: 'OPS-05', typeD: true},
+  {code: 'AI-07', name: 'Chế độ ALERT_FULL', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-23'], wp_dev: 'WP-DEV-21', test_group: 'TST-05, 06', ops_group: 'OPS-05', typeD: true},
+  {code: 'AI-08', name: 'Đề xuất hạ chế độ', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-23'], wp_dev: 'WP-DEV-21', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AI-09', name: 'Danh mục từ khóa', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-25'], wp_dev: 'WP-DEV-08', test_group: 'TST-05, 06', ops_group: 'OPS-05', typeD: true},
 
-  // RULE (7)
-  {code: 'RULE-01', name: 'Danh sách quy tắc Risk Engine và mức khởi điểm KĐ', group: 'RULE', phase: 'GĐ0', screens: ['SCR-24']},
-  {code: 'RULE-02', name: 'Cấu hình ngưỡng độ tin cậy theo loại tín hiệu', group: 'RULE', phase: 'GĐ0', screens: ['SCR-24']},
-  {code: 'RULE-03', name: 'Quy tắc kết hợp đa tín hiệu thành cảnh báo', group: 'RULE', phase: 'GĐ0', screens: ['SCR-24']},
-  {code: 'RULE-04', name: 'Đề xuất điều chỉnh ngưỡng hoặc mức cảnh báo (Loại D)', group: 'RULE', phase: 'GĐ0', screens: ['SCR-24', 'SCR-26'], typeD: true},
-  {code: 'RULE-05', name: 'Thiết lập khung giờ áp dụng quy tắc (trong/ngoài giờ học)', group: 'RULE', phase: 'GĐ0', screens: ['SCR-24']},
-  {code: 'RULE-06', name: 'Kiểm thử giả lập quy tắc trên sự kiện mẫu', group: 'RULE', phase: 'GĐ0', screens: ['SCR-24']},
-  {code: 'RULE-07', name: 'Truy vết Sổ thay đổi (CR) cho ngưỡng KĐ', group: 'RULE', phase: 'GĐ0', screens: ['SCR-24']},
+  {code: 'RULE-01', name: 'Danh sách quy tắc', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'RULE-02', name: 'Phiên bản quy tắc', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'RULE-03', name: 'Ngưỡng tín hiệu', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05, 06', ops_group: 'OPS-05', typeD: true},
+  {code: 'RULE-04', name: 'Cửa sổ thời gian', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05, 06', ops_group: 'OPS-05', typeD: true},
+  {code: 'RULE-05', name: 'Chống lặp', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'RULE-06', name: 'Kiểm tra quy tắc bằng Replay', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-24'], wp_dev: 'WP-DEV-21', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'RULE-07', name: 'Ngữ cảnh giờ học', group: '9. Cấu hình và hệ thống', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-24'], wp_dev: 'WP-DEV-26', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
 
-  // STORE (4)
-  {code: 'STORE-01', name: 'Chính sách thời gian lưu giữ clip sự kiện và SHADOW', group: 'STORE', phase: 'GĐ0', screens: ['SCR-27']},
-  {code: 'STORE-02', name: 'Theo dõi dung lượng ổ đĩa và cảnh báo đầy kho', group: 'STORE', phase: 'GĐ0', screens: ['SCR-27']},
-  {code: 'STORE-03', name: 'Khóa giữ bằng chứng vụ việc không bị xóa tự động', group: 'STORE', phase: 'GĐ0', screens: ['SCR-27']},
-  {code: 'STORE-04', name: 'Lịch sử dọn dẹp dữ liệu hết hạn theo quy định', group: 'STORE', phase: 'GĐ0', screens: ['SCR-27']},
+  {code: 'STORE-01', name: 'Thư mục bằng chứng', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-27'], wp_dev: 'WP-DEV-10', test_group: 'TST-07, 10, 16', ops_group: 'OPS-03, 08'},
+  {code: 'STORE-02', name: 'Dung lượng', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-27'], wp_dev: 'WP-DEV-10', test_group: 'TST-07, 10, 16', ops_group: 'OPS-03, 08'},
+  {code: 'STORE-03', name: 'Chính sách lưu', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-27'], wp_dev: 'WP-DEV-10', test_group: 'TST-07, 10, 16', ops_group: 'OPS-03, 08'},
+  {code: 'STORE-04', name: 'Tự động xóa', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-27'], wp_dev: 'WP-DEV-10', test_group: 'TST-07, 10, 16', ops_group: 'OPS-03, 08'},
 
-  // SYS (9)
-  {code: 'SYS-01', name: 'Giám sát sức khỏe dịch vụ Edge, AI, Risk Engine, Backend', group: 'SYS', phase: 'GĐ0', screens: ['SCR-28']},
-  {code: 'SYS-02', name: 'Watchdog tự động phát hiện treo dịch vụ', group: 'SYS', phase: 'GĐ0', screens: ['SCR-28']},
-  {code: 'SYS-03', name: 'Quản lý sự cố kỹ thuật tách biệt cảnh báo an toàn', group: 'SYS', phase: 'GĐ0', screens: ['SCR-29']},
-  {code: 'SYS-04', name: 'Theo dõi kết nối luồng SSE và nhịp heartbeat 15s', group: 'SYS', phase: 'GĐ0', screens: ['SCR-28']},
-  {code: 'SYS-05', name: 'Nhật ký kiểm toán toàn hệ thống bất biến', group: 'SYS', phase: 'GĐ0', screens: ['SCR-33']},
-  {code: 'SYS-06', name: 'Giám sát hàng đợi thông báo và tỷ lệ chuyển phát', group: 'SYS', phase: 'GĐ0', screens: ['SCR-28']},
-  {code: 'SYS-07', name: 'Theo dõi độ trễ xử lý từ Edge đến giao diện', group: 'SYS', phase: 'GĐ0', screens: ['SCR-28']},
-  {code: 'SYS-08', name: 'Kiểm tra đồng bộ thời gian máy chủ (+07:00)', group: 'SYS', phase: 'GĐ0', screens: ['SCR-28']},
-  {code: 'SYS-09', name: 'Chế độ bảo trì có kiểm soát và nhật ký khôi phục', group: 'SYS', phase: 'GĐ0', screens: ['SCR-28']},
+  {code: 'SYS-01', name: 'Theo dõi thành phần', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-28'], wp_dev: 'WP-DEV-13', test_group: 'TST-07, 10, 16', ops_group: 'OPS-05'},
+  {code: 'SYS-02', name: 'Watchdog độc lập', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-28'], wp_dev: 'WP-DEV-13', test_group: 'TST-07, 10, 16', ops_group: 'OPS-05'},
+  {code: 'SYS-03', name: 'Cảnh báo kỹ thuật', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-29'], wp_dev: 'WP-DEV-13', test_group: 'TST-07, 10, 16', ops_group: 'OPS-05'},
+  {code: 'SYS-04', name: 'Heartbeat ngoài trường', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-28'], wp_dev: 'WP-DEV-22', test_group: 'TST-07, 10, 16', ops_group: 'OPS-06'},
+  {code: 'SYS-05', name: 'Nhật ký kiểm toán chuỗi băm', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-33'], wp_dev: 'WP-DEV-10', test_group: 'TST-07, 10, 16', ops_group: 'OPS-05'},
+  {code: 'SYS-06', name: 'Sao lưu và khôi phục', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-28'], wp_dev: 'WP-DEV-22', test_group: 'TST-07, 10, 16', ops_group: 'OPS-08'},
+  {code: 'SYS-07', name: 'Truy cập từ xa', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-28'], wp_dev: 'WP-DEV-22', test_group: 'TST-07, 10, 16', ops_group: 'OPS-02'},
+  {code: 'SYS-08', name: 'Giám sát UPS và NTP', group: '9. Cấu hình và hệ thống', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-28'], wp_dev: 'WP-DEV-22', test_group: 'TST-07, 10, 16', ops_group: 'OPS-02'},
+  {code: 'SYS-09', name: 'Giám sát tải và hạ cấp', group: '9. Cấu hình và hệ thống', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-28'], wp_dev: 'WP-DEV-13', test_group: 'TST-07, 10, 16', ops_group: 'OPS-05'},
 
-  // DRL (5)
-  {code: 'DRL-01', name: 'Tạo kịch bản diễn tập ứng phó', group: 'DRL', phase: 'GĐ0', screens: ['SCR-30']},
-  {code: 'DRL-02', name: 'Khởi chạy phiên diễn tập có nhãn tách biệt', group: 'DRL', phase: 'GĐ0', screens: ['SCR-30']},
-  {code: 'DRL-03', name: 'Ghi nhận thời gian phản hồi từng bước diễn tập', group: 'DRL', phase: 'GĐ0', screens: ['SCR-30']},
-  {code: 'DRL-04', name: 'Báo cáo tổng kết diễn tập và điểm nghẽn', group: 'DRL', phase: 'GĐ0', screens: ['SCR-30']},
-  {code: 'DRL-05', name: 'Lịch sử các đợt diễn tập đã thực hiện', group: 'DRL', phase: 'GĐ0', screens: ['SCR-30']},
+  // 10. Diễn tập (5)
+  {code: 'DRL-01', name: 'Tạo cảnh báo mô phỏng', group: '10. Diễn tập', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-30'], wp_dev: 'WP-DEV-14', test_group: 'TST-13', ops_group: 'OPS-11'},
+  {code: 'DRL-02', name: 'Gắn nhãn diễn tập', group: '10. Diễn tập', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-30'], wp_dev: 'WP-DEV-14', test_group: 'TST-13', ops_group: 'OPS-11'},
+  {code: 'DRL-03', name: 'Chạy trọn chuỗi diễn tập', group: '10. Diễn tập', phase: 'MVP', milestone: 'M2 (tuần 9–22)', screens: ['SCR-30'], wp_dev: 'WP-DEV-23', test_group: 'TST-13', ops_group: 'OPS-11'},
+  {code: 'DRL-04', name: 'Báo cáo diễn tập', group: '10. Diễn tập', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-30'], wp_dev: 'WP-DEV-14', test_group: 'TST-13', ops_group: 'OPS-11'},
+  {code: 'DRL-05', name: 'Lịch diễn tập định kỳ', group: '10. Diễn tập', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-30'], wp_dev: 'WP-DEV-26', test_group: 'TST-13', ops_group: 'OPS-11'},
+
+  // 11. Tín hiệu AI (16): VID (9), AUD (7)
+  {code: 'VID-01', name: 'Người và theo dõi', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-05', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-02', name: 'Tiếp xúc, va chạm', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-05', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-03', name: 'Xô đẩy, giằng co', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-06', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-04', name: 'Đấm, đá, vung tay chân nhanh', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-06', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-05', name: 'Ngã đột ngột', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-05', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-06', name: 'Ngã quỵ', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-06', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-07', name: 'Nằm hoặc bất động kéo dài', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-06', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-08', name: 'Vây quanh (thử nghiệm)', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-06', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'VID-09', name: 'Chạy tán loạn', group: '11. Tín hiệu AI', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-18'], wp_dev: 'WP-DEV-26', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+
+  {code: 'AUD-01', name: 'Hét, la lớn', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-07', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AUD-02', name: 'Khóc, kêu cứu', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-07', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AUD-03', name: 'Va đập mạnh', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-07', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AUD-04', name: 'Tiếng động lớn đột ngột', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-07', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AUD-05', name: 'To tiếng kéo dài', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18'], wp_dev: 'WP-DEV-07', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AUD-06', name: 'Từ khóa nhóm A: kêu cứu (thử nghiệm, chỉ SHADOW)', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-25'], wp_dev: 'WP-DEV-08', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+  {code: 'AUD-07', name: 'Từ khóa nhóm B: đe dọa nghiêm trọng (thử nghiệm, chỉ SHADOW)', group: '11. Tín hiệu AI', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-25'], wp_dev: 'WP-DEV-08', test_group: 'TST-05, 06', ops_group: 'OPS-05'},
+
+  // 12. Quy tắc Risk Engine (15)
+  {code: 'R-01', name: 'S3 và âm thanh hoặc từ khóa kêu cứu: Mức 1', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-02', name: 'S3 rồi S4 (ngã quỵ, nằm bất động): Mức 1', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-03', name: 'Ngã kèm tiếng kêu cứu: Mức 1', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-04', name: 'S3 một mình: Mức 2', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-05', name: 'Nằm bất động từ 20 giây sau ngã: Mức 2', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-06', name: 'S2 và vây quanh: Mức 2', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-07', name: 'S2 một mình: Mức 3', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-08', name: 'Âm thanh hoặc từ khóa đơn lẻ: tối đa Mức 3', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-09', name: 'S1 hoặc va đập đơn lẻ: Mức 4', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-10', name: 'Ngã ngắn tự đứng dậy: Mức 4', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-11', name: 'Nâng mức trong cửa sổ gộp', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-12', name: 'Chống lặp, cooldown', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-13', name: 'Trần mức', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-14', name: 'Chất lượng hình thấp', group: '12. Quy tắc Risk Engine', phase: 'GĐ0', milestone: 'M1 (tuần 8)', screens: ['SCR-18', 'SCR-24'], wp_dev: 'WP-DEV-09', test_group: 'TST-05', ops_group: 'OPS-05'},
+  {code: 'R-15', name: 'Ngữ cảnh giờ học, khu vực', group: '12. Quy tắc Risk Engine', phase: 'P1', milestone: 'M4 (P1)', screens: ['SCR-24'], wp_dev: 'WP-DEV-26', test_group: 'TST-05', ops_group: 'OPS-05'},
 ];
 
 export const DEFAULT_FEATURE_STATUS_DOC: FeatureStatusDocument = {
-  version: '1.0',
-  generated_at: '2026-12-02T09:00:00+07:00',
-  build: 'ui-v1.0.0-shell',
+  version: 1,
+  generated_at: '2026-12-03T08:27:59+00:00',
+  build: 'unreleased',
   features: REGISTRY_CATALOG.map(
     (item): FeatureEntry => ({
       code: item.code,
@@ -211,8 +305,8 @@ export const DEFAULT_FEATURE_STATUS_DOC: FeatureStatusDocument = {
       group: item.group,
       phase: item.phase,
       status: 'DEVELOPING',
-      since: '2026-12-02',
-      note: 'Mặc định theo Hồ sơ 00 & 01 — chờ Đội Lập trình bàn giao',
+      since: null,
+      note: '',
     })
   ),
 };

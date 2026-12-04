@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "id": "apr-01",
+      "action_type": "SIGNAL_MODE_CHANGE",
+      "action_label": "Chuyển chế độ tín hiệu VID-05: SHADOW → ALERT_LOW",
+      "target_ref": "VID-05",
+      "requested_by": "Trần Thu Hà (R2)",
+      "requested_role": "R2",
+      "requested_at": "2026-12-02T08:20:00+07:00",
+      "reason": "Đạt ngưỡng F1 trên tập kiểm thử giữ kín, đề xuất bật thử nghiệm ALERT_LOW.",
+      "status": "PENDING",
+      "first_approver": "Trần Thu Hà (R2)",
+      "is_mock": true
+    },
+    {
+      "id": "apr-02",
+      "action_type": "EVIDENCE_DOWNLOAD",
+      "action_label": "Tải clip bằng chứng evd-001 (có hình mờ)",
+      "target_ref": "evd-001",
+      "requested_by": "Phạm Văn Hùng (R4)",
+      "requested_role": "R4",
+      "requested_at": "2026-12-02T08:45:00+07:00",
+      "reason": "Phục vụ báo cáo nội bộ Ban giám hiệu về sự việc sân sau.",
+      "status": "PENDING",
+      "first_approver": "Phạm Văn Hùng (R4)",
+      "is_mock": true
+    },
+    {
+      "id": "apr-03",
+      "action_type": "PRIVACY_MASK_EDIT",
+      "action_label": "Cập nhật vùng che riêng tư khu vực Cổng chính",
+      "target_ref": "zone-01",
+      "requested_by": "Nguyễn Minh Tuấn (R1)",
+      "requested_role": "R1",
+      "requested_at": "2026-12-01T16:10:00+07:00",
+      "reason": "Che bổ sung khu vực nhà dân lân cận ngoài ranh giới trường.",
+      "status": "APPROVED",
+      "first_approver": "Nguyễn Minh Tuấn (R1)",
+      "second_approver": "Vũ Thị Mai Lan (R5)",
+      "decided_at": "2026-12-01T16:30:00+07:00",
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

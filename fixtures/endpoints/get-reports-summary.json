@@ -1,0 +1,12 @@
+{
+  "data": {
+    "date_range": "01/11/2026 - 03/12/2026 (+07:00)",
+    "scope": "Toàn bộ 5 khu vực (Tổng hợp ẩn danh, không xếp hạng cá nhân/lớp)",
+    "median_ack_seconds": 4.2,
+    "confirmed_rate": 0.64,
+    "camera_availability": 0.928,
+    "is_mock": true
+  },
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}

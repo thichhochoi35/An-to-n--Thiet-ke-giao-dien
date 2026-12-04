@@ -107,7 +107,8 @@ export const Screen13CameraDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) =>
   const cam = ctx.cameras.find((c) => c.id === ctx.selectedCameraId) ?? ctx.cameras[0];
   const fSave = ctx.getFeature('CAM-04');
   const fTest = ctx.getFeature('CAM-05');
-  const fQual = ctx.getFeature('CAM-09');
+  const fMaint = ctx.getFeature('CAM-09');
+  const fQual = ctx.getFeature('CAM-10');
   const [testMessage, setTestMessage] = useState<string | null>(null);
 
   if (!cam) return null;
@@ -118,7 +119,7 @@ export const Screen13CameraDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) =>
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold flex items-center gap-2">
             <Camera className="w-5 h-5 text-blue-600" aria-hidden="true" />
-            {cam.code} — Cấu hình & Kiểm định
+            {cam.code} — Cấu hình & Kiểm định (CAM-02..05, 09, 10)
           </h2>
           <span className="font-mono text-xs text-slate-500">{getCameraStateLabel(cam.camera_state)}</span>
         </div>
@@ -157,22 +158,29 @@ export const Screen13CameraDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) =>
           <FeatureActionButton
             feature={fTest}
             variant="secondary"
-            onClick={() => setTestMessage(`Kiểm tra luồng ${cam.code}: Độ phân giải ${cam.resolution}, FPS ${cam.fps}.`)}
+            onClick={() => setTestMessage(`Kiểm tra kết nối ${cam.code}: Độ phân giải ${cam.resolution}, FPS ${cam.fps}.`)}
           >
-            Kiểm tra luồng (CAM-05)
+            Kiểm tra kết nối (CAM-05)
           </FeatureActionButton>
           <FeatureActionButton
             feature={fQual}
             variant="secondary"
-            onClick={() => setTestMessage(`Đã ghi nhận biên bản kiểm định góc nhìn gần nhất lúc ${formatVnDateTime(new Date())}.`)}
+            onClick={() => setTestMessage(`Đã ghi nhận kiểm định camera gần nhất lúc ${formatVnDateTime(new Date())}.`)}
           >
-            Kiểm định (CAM-09)
+            Kiểm định camera (CAM-10)
+          </FeatureActionButton>
+          <FeatureActionButton
+            feature={fMaint}
+            variant="secondary"
+            onClick={() => setTestMessage(`Đã đặt lịch bảo trì có thời hạn 2 giờ cho ${cam.code} (CAM-09).`)}
+          >
+            Bảo trì có thời hạn (CAM-09)
           </FeatureActionButton>
           <FeatureActionButton
             feature={fSave}
             onClick={() => ctx.pushToast(`Đã lưu thông số ${cam.code} (MockClient).`)}
           >
-            Lưu cấu hình
+            Lưu cấu hình (CAM-03/04)
           </FeatureActionButton>
         </div>
 
@@ -184,7 +192,7 @@ export const Screen13CameraDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) =>
       </section>
 
       <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
-        <h3 className="text-base font-bold">Lịch sử trạng thái & Bảo trì (CAM-10)</h3>
+        <h3 className="text-base font-bold">Kiểm định camera (CAM-10) & Bảo trì có thời hạn (CAM-09)</h3>
         <div className="text-xs font-mono text-slate-500">
           Kiểm định gần nhất: {formatVnDateTime(cam.last_qualified_at)}
         </div>
@@ -194,7 +202,7 @@ export const Screen13CameraDetail: React.FC<{ctx: AppShellContext}> = ({ctx}) =>
             <span className="font-mono text-xs text-slate-500">Hiện tại</span>
           </div>
           <div className="py-2.5 flex justify-between">
-            <span>Kiểm định chuẩn góc quan sát</span>
+            <span>Kiểm định chuẩn góc quan sát (CAM-10)</span>
             <span className="font-mono text-xs text-slate-500">{formatVnDateTime(cam.last_qualified_at)}</span>
           </div>
         </div>

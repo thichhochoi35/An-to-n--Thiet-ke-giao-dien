@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "signal_type": "VID-01",
+      "version": "vis-core-v0.8",
+      "precision": 0.89,
+      "recall": 0.86,
+      "f1": 0.87,
+      "is_mock": true
+    },
+    {
+      "signal_type": "VID-05",
+      "version": "vis-pose-v0.7",
+      "precision": 0.84,
+      "recall": 0.81,
+      "f1": 0.82,
+      "is_mock": true
+    },
+    {
+      "signal_type": "AUD-02",
+      "version": "aud-evt-v0.5",
+      "precision": 0.88,
+      "recall": 0.83,
+      "f1": 0.85,
+      "is_mock": true
+    }
+  ],
+  "server_time": "2026-12-03T18:50:00+07:00",
+  "is_mock": true
+}
